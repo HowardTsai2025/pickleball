@@ -129,14 +129,18 @@ b,strong{font-weight:600;letter-spacing:.02em}
 @media(max-width:340px){.bar{flex-direction:column}}
 
 /* 逐格控制 */
-.tools{display:flex;justify-content:center;align-items:center;gap:12px;margin:2px 0 10px}
-#bdots{display:flex;gap:8px}
-#bdots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--court);background:transparent;padding:0;cursor:pointer;position:relative}
+@media(max-width:760px){.figwrap{position:relative}}
+#bdots{display:flex;gap:5px;position:absolute;z-index:2}
+.fig .arw{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:90px;border:0;background:none;padding:0;color:var(--court);display:grid;place-items:center;cursor:pointer}
+.fig .arw svg{width:19px;height:34px}
+.fig .arw:disabled{opacity:.25;cursor:default}
+#bnext.hint{animation:nudge2 1.1s ease-in-out infinite}
+@keyframes nudge2{50%{transform:translate(5px,-50%)}}
+#bdots button{width:8px;height:8px;border-radius:50%;border:2px solid var(--court);background:transparent;padding:0;cursor:pointer;position:relative}
 #bdots button::before{content:"";position:absolute;inset:-14px}
 #bdots button.on{background:var(--court)}
 .btn.replay:disabled{opacity:.3;cursor:default}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
-#bnext.hint{background:var(--court);color:#fff;animation:nudge 1.1s ease-in-out infinite}
 #court{touch-action:pan-y}
 /* 比分顏色 */
 .call .sep{font-style:normal;color:#8fa3b3;margin:0 .08em}
@@ -162,7 +166,7 @@ b,strong{font-weight:600;letter-spacing:.02em}
 @media(prefers-reduced-motion:reduce){#bnext.hint{animation:none}.srv .ring{animation:none}}
 @media(min-width:761px) and (max-width:1100px){.legend{gap:4px 10px;font-size:13.5px}}
 @media(max-width:480px){.legend{gap:4px 10px;font-size:13.5px}.legend i,.legend .rg{width:12px;height:12px;margin-right:4px}}
-@media(max-width:760px){.figwrap{padding:8px 8px 4px;border-radius:14px}#sb{margin-bottom:6px}.call{font-size:24px;padding:2px 14px}.nums div{font-size:24px}.pill{font-size:14px;padding:6px 10px}#cap{font-size:16px;margin:6px 4px 4px}.tools{margin:0 0 4px}.legend{margin-top:4px}}
+@media(max-width:760px){.figwrap{padding:8px 8px 4px;border-radius:14px}#sb{margin-bottom:6px}.call{font-size:24px;padding:2px 14px}.nums div{font-size:24px}.pill{font-size:14px;padding:6px 10px}#cap{font-size:16px;margin:6px 4px 4px}.legend{margin-top:4px}}
 </style>
 </head>
 <body>
@@ -182,7 +186,7 @@ b,strong{font-weight:600;letter-spacing:.02em}
    </div>
   </div>
   <div class="stage" id="stage">
-    <div class="figwrap">
+    <div class="figwrap"><div id="bdots" aria-label="這一步的第幾個畫面"></div>
       
       <div class="fig">
         <svg id="court" viewBox="-38 -114 276 610" role="img" aria-label="從上方看的匹克球場動畫">
@@ -215,10 +219,11 @@ b,strong{font-weight:600;letter-spacing:.02em}
           <ellipse id="shadow" rx="5" ry="2.5" fill="#0006" style="display:none"/>
           <circle id="ball" r="7" fill="url(#holes)" stroke="#7d8a10" stroke-width="1" style="display:none"/>
         </svg>
+        <button class="arw" id="bprev" aria-label="上一個畫面" title="上一個畫面"><svg viewBox="0 0 26 46" aria-hidden="true"><path d="M20 4L5 23l15 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="arw" id="bnext" aria-label="下一個畫面" title="下一個畫面"><svg viewBox="0 0 26 46" aria-hidden="true"><path d="M6 4l15 19L6 42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="legend"><span><i style="background:var(--a)"></i>A隊：平、安</span><span><i style="background:var(--b)"></i>B隊：喜、樂</span><span><i class="rg" style="background:none"></i>發球員</span></div>
       <p id="cap" aria-live="polite"></p>
-      <div class="tools"><button class="btn replay" id="bprev" aria-label="上一個畫面" title="上一個畫面"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="bdots" aria-label="這一步的第幾個畫面"></div><button class="btn replay" id="bnext" aria-label="下一個畫面" title="下一個畫面"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      
     </div>
     <div class="text" id="text"></div>
   </div>
@@ -425,6 +430,13 @@ function viewH(){
  if(innerWidth!==stableW||!stableH){stableW=innerWidth;const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;height:100vh;height:100svh;width:0;visibility:hidden';document.body.appendChild(pr);stableH=pr.getBoundingClientRect().height||innerHeight;pr.remove()}
  return stableH;
 }
+function placeCtl(){
+ const sv=$('#court'),fg=$('.fig'),fw=$('.figwrap');if(!fw.offsetHeight)return;
+ const r=sv.getBoundingClientRect(),b=fg.getBoundingClientRect(),F=fw.getBoundingClientRect();
+ const w=Math.min(r.width,r.height*276/610),l=r.left-b.left+(r.width-w)/2,rr=l+w;
+ $('#bprev').style.left=Math.max(0,l/2-20)+'px';$('#bnext').style.left=Math.min(b.width-40,rr+(b.width-rr)/2-20)+'px';
+ const d=$('#bdots');d.style.top=(r.top-F.top+2)+'px';const m=F.right-(r.left+(r.width+w)/2);d.style.right=Math.max(6,(m-d.offsetWidth)/2)+'px';
+}
 function fitFig(){
  const fw=$('.figwrap'),sv=$('#court');if(!fw||!fw.offsetHeight)return;
  sv.style.maxHeight='';
@@ -432,9 +444,10 @@ function fitFig(){
  // 手機版：步驟編號＋動畫圖卡要一起放進一個畫面（上方留 16px）
  const nv=innerWidth<=760?$('.nav').getBoundingClientRect().height+14+16:0;
  sv.style.maxHeight=Math.max(240,viewH()-other-nv-12)+'px';
+ placeCtl();
 }
 function stateAt(s,k){const pos={};for(const n in P0)pos[n]=[...P0[n]];let sb='';for(let i=0;i<=k;i++){Object.assign(pos,s.beats[i].pos||{});if(s.beats[i].sb!==undefined)sb=s.beats[i].sb}return {pos,sb}}
-function renderBdots(s){const d=$('#bdots');d.innerHTML=s.beats.map((b,k)=>`<button aria-label="第 ${k+1} 個畫面" title="第 ${k+1} 個畫面"></button>`).join('')}
+function renderBdots(s){const d=$('#bdots');d.innerHTML=s.beats.map((b,k)=>`<button aria-label="第 ${k+1} 個畫面" title="第 ${k+1} 個畫面"></button>`).join('');placeCtl()}
 function setBeatUI(s,k){
  beat=k;const b=s.beats[k];
  [...$('#bdots').children].forEach((d,j)=>d.classList.toggle('on',j===k));
