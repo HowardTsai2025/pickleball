@@ -48,6 +48,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC
 header{display:flex;align-items:center;gap:10px;padding:clamp(14px,2.4vw,24px) max(5vw,16px) 4px}
 header .logo{width:clamp(34px,4vw,44px);height:auto;aspect-ratio:1;border-radius:22%;display:block;box-shadow:0 1px 3px #18264422}
 header h1{margin:0;font-size:clamp(20px,2.4vw,26px);line-height:1.2;font-weight:600;letter-spacing:.08em;color:var(--ink)}
+header .theme{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+header .theme svg{width:20px;height:20px}
+header .theme .sun{display:none}
+:root[data-dark] header .theme .sun{display:block}:root[data-dark] header .theme .moon{display:none}
+main>.nav{display:none}
+#stephead .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#stephead .prog{font-size:14px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
 #stephead{padding:0 4px;margin:4px 0 12px}
 #stephead .kicker{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;background:var(--ball);color:#182644;border-radius:999px;padding:2px 12px;line-height:1.5}
 #stephead h2{font-size:clamp(20px,2.6vw,30px);line-height:1.35;margin:4px 0 0;font-weight:600;letter-spacing:.03em}
@@ -174,6 +181,7 @@ b,strong{font-weight:600;letter-spacing:.02em}
 <header>
   <img class="logo" src="icon-192.png" alt="" width="44" height="44">
   <h1>匹克一下</h1>
+  <button class="theme" id="theme" aria-label="切換深色／淺色模式" title="切換深色／淺色模式"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </header>
 <main>
   <div id="stephead" aria-live="polite"></div>
@@ -426,7 +434,7 @@ function capHeight(){
  el.style.minHeight=h+'px';setCap(keep);
  // 步驟標題區也固定高度（用最長的標題來算）
  const sh=$('#stephead'),kh=sh.innerHTML;sh.style.minHeight='';let m=0;
- S.forEach(t=>{sh.innerHTML=`<span class="kicker">${t.k}</span><h2>${t.t}</h2>`;m=Math.max(m,sh.getBoundingClientRect().height)});
+ S.forEach(t=>{sh.innerHTML=`<div class="row"><span class="kicker">${t.k}</span><span class="prog">14 / 14</span></div><h2>${t.t}</h2>`;m=Math.max(m,sh.getBoundingClientRect().height)});
  sh.innerHTML=kh;sh.style.minHeight=m+'px';fitFig();
 }
 // 讓整張動畫圖卡（比分、球場、圖例、說明、控制鈕）剛好放進一個手機畫面
@@ -449,7 +457,8 @@ function fitFig(){
  const other=fw.getBoundingClientRect().height-sv.getBoundingClientRect().height;
  // 手機版：步驟編號＋動畫圖卡要一起放進一個畫面（上方留 16px）
  const sh=$('#stephead').getBoundingClientRect().height+20;
- const nv=sh+$('.nav').getBoundingClientRect().height+14+12;
+ const nh=$('.nav').getBoundingClientRect().height;
+ const nv=sh+(nh?nh+14:0)+12;
  sv.style.maxHeight=Math.max(240,viewH()-other-nv-12)+'px';
  placeCtl();
 }
@@ -542,7 +551,7 @@ allDots.forEach(d=>d.innerHTML=S.map((s,i)=>`<button aria-label="第 ${i+1} 步�
 function show(i){
  cur=Math.max(0,Math.min(S.length-1,i));const s=S[cur];run++;
  $('#stage').classList.toggle('nofig',!!s.nofig);
- $('#stephead').innerHTML=`<span class="kicker">${s.k}</span><h2>${s.t}</h2>`;$('#text').innerHTML=s.body;
+ $('#stephead').innerHTML=`<div class="row"><span class="kicker">${s.k}</span><span class="prog">${cur+1} / ${S.length}</span></div><h2>${s.t}</h2>`;$('#text').innerHTML=s.body;
  if(s.quiz)$('#text').appendChild(quiz());
  wrapTerms($('#text'));noOrphans($('#text'));if(typeof fillShareLinks==='function')fillShareLinks();$('#gtip').classList.remove('on');
 
@@ -578,6 +587,13 @@ $('#text').addEventListener('click',async e=>{const sb=e.target.closest('#share'
  catch(err){const u=$('#copyurl');u.hidden=false;u.value=SHARE;u.focus();u.select()}});
 $('#text').addEventListener('click',e=>{if(e.target.id==='restart'){show(0);scrollTop()}});
 allDots.forEach(D=>D.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show([...D.children].indexOf(b));scrollTop()}}));
+// 深色／淺色模式切換：預設跟著手機設定，按一下就切換，並記住選擇
+(()=>{const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+ let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+ const apply=t=>{const dark=t?t==='dark':mq.matches;R.dataset.theme=dark?'dark':'light';R.toggleAttribute('data-dark',dark);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#121825':'#f5f0ea'};
+ apply(saved);mq.addEventListener('change',()=>{if(!saved)apply(null)});
+ $('#theme').addEventListener('click',()=>{saved=R.hasAttribute('data-dark')?'light':'dark';try{localStorage.setItem('theme',saved)}catch(e){}apply(saved)});
+})();
 function scrollTop(){const n=$('#stephead');if(n.getBoundingClientRect().top<11)n.scrollIntoView({behavior:reduce?'auto':'smooth'})}
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 
