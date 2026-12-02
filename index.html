@@ -67,7 +67,8 @@ main>.nav:not(.nav2){display:none}
 #toc .tochead b{font-size:17px;font-weight:600}
 #toc .tocx{width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--soft);display:grid;place-items:center;cursor:pointer}
 #toc .tocx svg{width:20px;height:20px}
-#toclist{list-style:none;margin:0;padding:0 8px}
+#toclist{list-style:none;margin:0;padding:6px 8px 0}
+#toclist button:focus{outline:none}#toclist button:focus-visible{outline:2px solid var(--ball);outline-offset:-2px}
 #toclist button{width:100%;display:grid;grid-template-columns:36px 1fr;gap:2px 10px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-radius:12px;padding:10px;cursor:pointer}
 #toclist button:hover{background:var(--bg)}
 #toclist .n{grid-row:1/3;align-self:center;font:300 22px/1 inherit;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--soft);opacity:.7}
@@ -643,7 +644,7 @@ allDots.forEach(D=>D.addEventListener('click',e=>{const b=e.target.closest('butt
  $('#theme').addEventListener('click',()=>{const t=isDark()?'light':'dark';try{localStorage.setItem('theme',t)}catch(e){}apply(t)});
 })();
 // 步驟選單：列出每一步在講什麼，點了直接跳過去
-function openToc(){const l=$('#toclist');l.innerHTML=S.map((t,i)=>`<li class="${i===cur?'on':i<cur?'done':''}"><button data-go="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="k">${t.k}</span><span class="t">${t.t}</span></button></li>`).join('');$('#toc').hidden=false;document.body.style.overflow='hidden';const on=l.querySelector('.on');if(on)on.scrollIntoView({block:'center'});setTimeout(()=>{const b=l.querySelector('.on button');if(b)b.focus({preventScroll:true})},0)}
+function openToc(){const l=$('#toclist');l.innerHTML=S.map((t,i)=>`<li class="${i===cur?'on':i<cur?'done':''}"><button data-go="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="k">${t.k}</span><span class="t">${t.t}</span></button></li>`).join('');$('#toc').hidden=false;document.body.style.overflow='hidden';const on=l.querySelector('.on');if(on)on.scrollIntoView({block:'center'})}
 function closeToc(){$('#toc').hidden=true;document.body.style.overflow=''}
 document.addEventListener('click',e=>{if(e.target.closest('[data-toc]'))openToc();else if(e.target.closest('[data-close]'))closeToc();else{const g=e.target.closest('#toclist [data-go]');if(g){closeToc();show(+g.dataset.go);scrollTop()}}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#toc').hidden)closeToc()});
