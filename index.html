@@ -166,9 +166,9 @@ b,strong{font-weight:600;letter-spacing:.02em}
 .fig .arw:disabled{opacity:.25;cursor:default}
 #bnext.hint{animation:nudge2 1.1s ease-in-out infinite}
 @keyframes nudge2{50%{transform:translate(5px,-50%)}}
-#bdots button{width:8px;height:8px;border-radius:50%;border:2px solid var(--court);background:transparent;padding:0;cursor:pointer;position:relative}
+#bdots button{width:8px;height:8px;border-radius:50%;border:2px solid light-dark(#a9ab45,var(--ball));background:transparent;padding:0;cursor:pointer;position:relative}
 #bdots button::before{content:"";position:absolute;inset:-14px}
-#bdots button.on{background:var(--court)}
+#bdots button.on{background:light-dark(#a9ab45,var(--ball))}
 .btn.replay:disabled{opacity:.3;cursor:default}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 #court{touch-action:pan-y}
