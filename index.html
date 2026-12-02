@@ -604,11 +604,17 @@ $('#text').addEventListener('click',async e=>{const sb=e.target.closest('#share'
 $('#text').addEventListener('click',e=>{if(e.target.id==='restart'){show(0);scrollTop()}});
 allDots.forEach(D=>D.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show([...D.children].indexOf(b));scrollTop()}}));
 // 深色／淺色模式切換：預設跟著手機設定，按一下就切換，並記住選擇
-(()=>{const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+(()=>{const R=document.documentElement;
+ // 用「實際看到的顏色」判斷現在是深色還是淺色（預覽網頁或手機設定都可能改變它）
+ const pr=document.createElement('i');pr.style.cssText='position:absolute;width:0;height:0;overflow:hidden;color:light-dark(rgb(0,0,0),rgb(255,255,255))';document.body.appendChild(pr);
+ const isDark=()=>getComputedStyle(pr).color==='rgb(255, 255, 255)';
+ const sync=()=>{const d=isDark();if(R.hasAttribute('data-dark')!==d)R.toggleAttribute('data-dark',d);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#121825':'#f5f0ea'};
+ const apply=t=>{R.style.colorScheme=t;sync()};
  let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
- const apply=t=>{const dark=t?t==='dark':mq.matches;R.style.colorScheme=dark?'dark':'light';R.toggleAttribute('data-dark',dark);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#121825':'#f5f0ea'};
- apply(saved);mq.addEventListener('change',()=>{if(!saved)apply(null)});
- $('#theme').addEventListener('click',()=>{saved=R.hasAttribute('data-dark')?'light':'dark';try{localStorage.setItem('theme',saved)}catch(e){}apply(saved)});
+ if(saved==='dark'||saved==='light')apply(saved);else sync();
+ new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['style','data-theme','class']});
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);
+ $('#theme').addEventListener('click',()=>{const t=isDark()?'light':'dark';try{localStorage.setItem('theme',t)}catch(e){}apply(t)});
 })();
 // 步驟選單：列出每一步在講什麼，點了直接跳過去
 function openToc(){const l=$('#toclist');l.innerHTML=S.map((t,i)=>`<li class="${i===cur?'on':i<cur?'done':''}"><button data-go="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="k">${t.k}</span><span class="t">${t.t}</span></button></li>`).join('');$('#toc').hidden=false;document.body.style.overflow='hidden';const on=l.querySelector('.on');if(on)on.scrollIntoView({block:'center'});setTimeout(()=>{const b=l.querySelector('.on button');if(b)b.focus({preventScroll:true})},0)}
