@@ -52,7 +52,7 @@ header .theme{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1
 header .theme svg{width:20px;height:20px}
 header .theme .sun{display:none}
 :root[data-dark] header .theme .sun{display:block}:root[data-dark] header .theme .moon{display:none}
-main>.nav{display:none}
+main>.nav:not(.nav2){display:none}
 #stephead .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #stephead .prog{font-size:14px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
 #stephead{padding:0 4px;margin:4px 0 12px}
@@ -590,7 +590,7 @@ allDots.forEach(D=>D.addEventListener('click',e=>{const b=e.target.closest('butt
 // 深色／淺色模式切換：預設跟著手機設定，按一下就切換，並記住選擇
 (()=>{const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
  let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
- const apply=t=>{const dark=t?t==='dark':mq.matches;R.dataset.theme=dark?'dark':'light';R.toggleAttribute('data-dark',dark);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#121825':'#f5f0ea'};
+ const apply=t=>{const dark=t?t==='dark':mq.matches;R.style.colorScheme=dark?'dark':'light';R.toggleAttribute('data-dark',dark);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#121825':'#f5f0ea'};
  apply(saved);mq.addEventListener('change',()=>{if(!saved)apply(null)});
  $('#theme').addEventListener('click',()=>{saved=R.hasAttribute('data-dark')?'light':'dark';try{localStorage.setItem('theme',saved)}catch(e){}apply(saved)});
 })();
