@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>匹克一下｜匹克球新手村</title>
 <link rel="artifact-thumbnail" href="og.png">
 <meta property="og:title" content="匹克一下｜匹克球新手村">
@@ -28,7 +28,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap">
-<style>
+<style>html,body{touch-action:pan-x pan-y}button,a,input{touch-action:manipulation}
 /*
 VOICE: 親切的運動教練，在場邊用白板一步一步講給新朋友聽
 IDEA: 教練的戰術板——從上往下看的藍色球場，圓點是球員，球真的會飛、會彈地
@@ -417,11 +417,17 @@ function capHeight(){
  el.style.minHeight=h+'px';setCap(keep);fitFig();
 }
 // 讓整張動畫圖卡（比分、球場、圖例、說明、控制鈕）剛好放進一個手機畫面
+// 用「網址列顯示時」的穩定螢幕高度來算：iPhone 滑動時網址列伸縮，動畫大小也不會跟著變
+let stableH=0,stableW=0;
+function viewH(){
+ if(innerWidth!==stableW||!stableH){stableW=innerWidth;const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;height:100vh;height:100svh;width:0;visibility:hidden';document.body.appendChild(pr);stableH=pr.getBoundingClientRect().height||innerHeight;pr.remove()}
+ return stableH;
+}
 function fitFig(){
  const fw=$('.figwrap'),sv=$('#court');if(!fw||!fw.offsetHeight)return;
  sv.style.maxHeight='';
  const other=fw.getBoundingClientRect().height-sv.getBoundingClientRect().height;
- sv.style.maxHeight=Math.max(260,innerHeight-other-16)+'px';
+ sv.style.maxHeight=Math.max(260,viewH()-other-16)+'px';
 }
 function stateAt(s,k){const pos={};for(const n in P0)pos[n]=[...P0[n]];let sb='';for(let i=0;i<=k;i++){Object.assign(pos,s.beats[i].pos||{});if(s.beats[i].sb!==undefined)sb=s.beats[i].sb}return {pos,sb}}
 function renderBdots(s){const d=$('#bdots');d.innerHTML=s.beats.map((b,k)=>`<button aria-label="第 ${k+1} 個畫面" title="第 ${k+1} 個畫面"></button>`).join('')}
@@ -479,7 +485,9 @@ function fitCap(){const el=$('#cap');el.style.textWrap='';if(!el.textContent)ret
  // 避免最後一行只剩一兩個字（字的大小永遠不變）
  if(lineCount(el)>1&&lastLineChars(el)<=2){el.style.textWrap='pretty';if(lastLineChars(el)<=2){const t=el.dataset.raw||el.textContent;el.innerHTML=capHTML(t.slice(0,-3)+'\u2060'+t.slice(-3).split('').join('\u2060'))}}
 }
-addEventListener('resize',()=>{if(S[cur].beats){capFixedW=0;capHeight()}});
+addEventListener('resize',()=>{if(innerWidth===stableW)return;if(S[cur].beats){capFixedW=0;capHeight()}});
+// 關閉放大：雙擊不放大、兩指也不放大（iPhone Safari）
+['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 const GL={'截擊':'球還沒落地，就直接在空中把球打回去。','換發':'發球權換到對手那一隊。','回發球':'接發球的人，把對方的發球打回去的那一球。'};
 function wrapTerms(root){
  for(const term in GL){
