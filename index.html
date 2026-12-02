@@ -567,13 +567,13 @@ allDots.forEach(d=>d.innerHTML=S.map((s,i)=>`<button aria-label="第 ${i+1} 步�
 function show(i){
  cur=Math.max(0,Math.min(S.length-1,i));const s=S[cur];run++;
  $('#stage').classList.toggle('nofig',!!s.nofig);
- $('#stephead').innerHTML=`<div class="row"><span class="kicker">${s.k}</span><button class="prog" data-toc aria-label="目錄" title="目錄"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M4 12h16M4 17h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>${String(cur+1).padStart(2,'0')}/${S.length}</button></div><h2>${s.t}</h2>`;$('#text').innerHTML=s.body;
+ $('#stephead').innerHTML=`<div class="row"><span class="kicker">${s.k}</span><button class="prog" data-toc aria-label="目錄" title="目錄"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M4 12h16M4 17h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>${cur+1}/${S.length}</button></div><h2>${s.t}</h2>`;$('#text').innerHTML=s.body;
  if(s.quiz)$('#text').appendChild(quiz());
  wrapTerms($('#text'));noOrphans($('#text'));if(typeof fillShareLinks==='function')fillShareLinks();$('#gtip').classList.remove('on');
 
  drawSB('');
  $('#prev').disabled=cur===0;$('#next').disabled=cur===S.length-1;
- $('#count').textContent=$('#count2').textContent=`${String(cur+1).padStart(2,'0')}/${S.length}`;
+ $('#count').textContent=$('#count2').textContent=`${cur+1}/${S.length}`;
  $('#prev2').disabled=cur===0;$('#next2').disabled=cur===S.length-1;
  allDots.forEach(D=>[...D.children].forEach((d,j)=>{d.classList.toggle('on',j===cur);d.classList.toggle('done',j<cur)}));
  $('.foot').hidden=cur!==S.length-1;
