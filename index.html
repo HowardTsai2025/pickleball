@@ -189,6 +189,11 @@ b,strong{font-weight:600;letter-spacing:.02em}
 .endrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .shareopts{display:flex;align-items:center;gap:10px;margin-top:10px}
 .shareopts[hidden]{display:none}
+#install{display:none} .can-install #install{display:grid}
+.installtip{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px;line-height:1.9}
+.installtip[hidden]{display:none}
+.installtip .ic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;border:1.5px solid var(--line);vertical-align:-7px;margin:0 3px;color:var(--court)}
+.installtip .ic svg{width:16px;height:16px}
 .sh{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700;text-decoration:none;font-size:12px;letter-spacing:.02em}
 .sh.line{background:#06c755}.sh.fb{background:#1877f2;font-size:22px;font-family:Arial,sans-serif}
 /* 手機標題縮小 */
@@ -358,7 +363,7 @@ const S=[
 <div class="tip"><b>發球得分制</b><br>只有發球隊能得分。喊三個數字：我方－對方－第幾位發球，開局喊「0-0-2」。兩位發球員都輸了才換發。</div>
 <div class="tip"><b>落地得分制</b><br>每一球都有人得分。喊兩個數字：我方－對方，開局喊「0-0」。發球隊一輸就換發。</div>
 <div class="tip"><b>怎樣算贏</b><br>通常打到 11 分，而且要贏 2 分以上。開打前先說好用哪一種算分方式。</div>
-<div class="endrow"><button class="btn primary icon" id="restart" aria-label="從第 1 步重新看" title="從第 1 步重新看"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4.2h4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn icon" id="share" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="shareopts" id="shareopts" hidden><a class="sh line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fclaude.ai%2Fartifact%2FWLmAarBqjGaWvpAyJrSL4T" target="_blank" rel="noopener" aria-label="分享到 LINE" title="分享到 LINE">LINE</a><a class="sh fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fclaude.ai%2Fartifact%2FWLmAarBqjGaWvpAyJrSL4T" target="_blank" rel="noopener" aria-label="分享到 Facebook" title="分享到 Facebook">f</a><button class="btn icon" id="copy" aria-label="複製連結" title="複製連結"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><input id="copyurl" readonly hidden style="width:100%;margin-top:8px;font:inherit;font-size:15px;padding:8px;border-radius:8px;border:1px solid var(--line)">`}
+<div class="endrow"><button class="btn primary icon" id="restart" aria-label="從第 1 步重新看" title="從第 1 步重新看"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4.2h4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn icon" id="share" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn icon" id="install" aria-label="加到主畫面" title="加到主畫面"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8.5v7M8.5 12h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="shareopts" id="shareopts" hidden><a class="sh line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fclaude.ai%2Fartifact%2FWLmAarBqjGaWvpAyJrSL4T" target="_blank" rel="noopener" aria-label="分享到 LINE" title="分享到 LINE">LINE</a><a class="sh fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fclaude.ai%2Fartifact%2FWLmAarBqjGaWvpAyJrSL4T" target="_blank" rel="noopener" aria-label="分享到 Facebook" title="分享到 Facebook">f</a><button class="btn icon" id="copy" aria-label="複製連結" title="複製連結"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><input id="copyurl" readonly hidden style="width:100%;margin-top:8px;font:inherit;font-size:15px;padding:8px;border-radius:8px;border:1px solid var(--line)"><div class="installtip" id="installtip" hidden></div>`}
 ];
 const QZ=[
  {q:'發球得分制，現在喊「5-3-1」。發球隊贏了這一球，下一球要喊什麼？',o:['6-3-1','5-4-1','6-3-2','5-3-2'],a:0,w:'發球隊贏球就得 1 分（5 變 6），還是同一個人繼續發，所以是「6-3-1」。',go:7},
@@ -621,7 +626,7 @@ $('#next2').addEventListener('click',()=>{show(cur+1);scrollTop()});
 // 分享網址：放在 Claude 上時用 Claude 的連結；部署到自己的網站（例如 GitHub Pages）時，自動改用目前這個網頁的網址
 const ARTIFACT_URL='https://claude.ai/artifact/WLmAarBqjGaWvpAyJrSL4T';
 const onClaude=/claude|anthropic/i.test(location.hostname)||location.protocol==='file:'||location.protocol==='about:';
-const SHARE=onClaude?ARTIFACT_URL:location.href.split('#')[0];
+const SHARE=onClaude?ARTIFACT_URL:location.origin+location.pathname;
 const SHARE_TITLE='匹克一下';const SHARE_TEXT='想揪朋友打匹克球？先傳這個給他，看完就能一起上場！';
 function fillShareLinks(){const u=encodeURIComponent(SHARE);const l=$('#text .sh.line'),f=$('#text .sh.fb');if(l)l.href='https://social-plugins.line.me/lineit/share?url='+u;if(f)f.href='https://www.facebook.com/sharer/sharer.php?u='+u}
 $('#text').addEventListener('click',async e=>{const sb=e.target.closest('#share');if(sb){try{const data={title:SHARE_TITLE,text:SHARE_TEXT,url:SHARE};if(!navigator.share||(navigator.canShare&&!navigator.canShare(data)))throw 0;await navigator.share(data)}catch(err){if(err&&err.name==='AbortError')return;const o=$('#shareopts');o.hidden=!o.hidden}return}
@@ -650,6 +655,47 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-toc]'))openToc(
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#toc').hidden)closeToc()});
 function scrollTop(){const n=$('#stephead');if(n.getBoundingClientRect().top<11)n.scrollIntoView({behavior:reduce?'auto':'smooth'})}
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+
+
+// 加到主畫面：依照使用者在哪個瀏覽器，給最簡單的方法
+(()=>{const R=document.documentElement,ua=navigator.userAgent;
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ const isAndroid=/Android/.test(ua);
+ const inLine=/ Line\//i.test(ua);
+ const inOtherApp=/FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(ua);
+ let prompt=null;
+ // 在 Claude 預覽裡一律顯示，方便檢查樣子
+ const ok=()=>!standalone&&(prompt||isIOS||isAndroid||onClaude);
+ const upd=()=>R.classList.toggle('can-install',!!ok());
+ upd();
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;upd()});
+ addEventListener('appinstalled',()=>{prompt=null;R.classList.remove('can-install');const t=$('#installtip');if(t)t.hidden=true});
+ // 從 LINE 跳出來後，把網址後面的參數清掉
+ if(/openExternalBrowser/.test(location.search))try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+ const I={
+  share:'<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>',
+  add:'<span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8.5v7M8.5 12h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>',
+  dots:'<span class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></span>',
+  vdots:'<span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="19" r="1.8" fill="currentColor"/></svg></span>'};
+ document.addEventListener('click',async e=>{
+  if(e.target.closest('#share')){const t=$('#installtip');if(t)t.hidden=true;return}
+  if(!e.target.closest('#install'))return;
+  const t=$('#installtip'),so=$('#shareopts');if(so)so.hidden=true;
+  // 在 LINE 裡：直接改用手機的瀏覽器打開
+  if(inLine&&!onClaude){location.href=SHARE+'?openExternalBrowser=1';return}
+  // Android Chrome 等：跳出系統的安裝視窗
+  if(prompt){const p=prompt;prompt=null;p.prompt();try{await p.userChoice}catch(err){}upd();return}
+  if(!t)return;
+  if(!t.hidden){t.hidden=true;return}
+  t.innerHTML=inOtherApp?`點右上角 ${I.dots}，選「用瀏覽器開啟」，再按一次 ${I.add}`
+   :isIOS?`點 ${I.share} 分享（有時在 ${I.dots} 裡），再選「加入主畫面」${I.add}`
+   :`點瀏覽器的 ${I.vdots}，再選「加到主畫面」或「安裝」`;
+  t.hidden=false;
+ });
+})();
+// 沒網路也能開：第一次打開後把網站存在手機裡
+if('serviceWorker' in navigator&&!onClaude&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 show(0);
 }
