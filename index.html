@@ -28,7 +28,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap">
-<style>html{background:var(--bg)}body{container-type:inline-size;position:relative}
+<style>
 .nav{scroll-margin-top:16px}
 html,body{touch-action:pan-x pan-y}button,a,input{touch-action:manipulation}
 /*
@@ -45,19 +45,19 @@ LAYOUT: 寬螢幕左球場右說明；手機上由上到下：標題、球場、
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-header{background:var(--court);color:#fff;padding:clamp(20px,3.5cqw,40px) max(5cqw,16px) clamp(18px,3cqw,30px);position:relative;overflow:hidden}
-header h1{margin:0;font-size:clamp(35px,6.25cqw,57px);line-height:1.2;font-weight:700;letter-spacing:.05em}
+header{background:var(--court);color:#fff;padding:clamp(20px,3.5vw,40px) max(5vw,16px) clamp(18px,3vw,30px);position:relative;overflow:hidden}
+header h1{margin:0;font-size:clamp(35px,6.25vw,57px);line-height:1.2;font-weight:700;letter-spacing:.05em}
 header p{margin:8px 0 0;opacity:.92}
-header h1 .t1{display:block;white-space:nowrap;text-align:center;margin-right:-.05em}
-header .dot{position:absolute;right:max(5cqw,16px);top:50%;width:clamp(54px,9cqw,96px);aspect-ratio:1;transform:translateY(-50%);filter:drop-shadow(0 10px 14px #0005)}
+header h1 .t1{display:block;white-space:nowrap}
+header .dot{position:absolute;right:max(5vw,16px);top:50%;width:clamp(54px,9vw,96px);aspect-ratio:1;transform:translateY(-50%);filter:drop-shadow(0 10px 14px #0005)}
 
-main{padding:18px max(5cqw,16px) 40px}
-.nav{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3cqw,36px);margin-bottom:14px}
+main{padding:18px max(5vw,16px) 40px}
+.nav{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-bottom:14px}
 .bar{display:flex;align-items:stretch;justify-content:space-between;gap:12px;padding:0 4px}
 .ctl{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-content:space-between;column-gap:8px;justify-items:center}
 .ctl .count{grid-column:1/3}
 .nav2{margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line)}
-.nav{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.nav{grid-template-columns:minmax(0,1fr)}}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--court);background:var(--card);color:var(--ink);cursor:pointer}
 .btn.primary{background:var(--court);color:#fff}
 .btn.icon{width:36px;height:36px;min-height:36px;padding:0;display:grid;place-items:center;border-radius:50%;border-width:1.5px}
@@ -70,14 +70,14 @@ main{padding:18px max(5cqw,16px) 40px}
 .dots button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 12px/1 inherit;cursor:pointer;padding:0}
 .dots button.on{background:var(--ball);border-color:#9fb10f;color:#1b2a00}
 .dots button.done{border-color:var(--court);color:var(--court)}
-.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3cqw,36px);align-items:start}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
 .stage.nofig{grid-template-columns:minmax(0,1fr)}
 .stage.nofig .figwrap{display:none}
-.stage{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
 .figwrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;position:sticky;top:10px}
-.figwrap{position:static}
+@media(max-width:760px){.figwrap{position:static}}
 #sb{display:flex;gap:8px;align-items:stretch;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
-.call{font-weight:900;font-size:clamp(26px,4cqw,36px);letter-spacing:.04em;background:#14212b;color:#fff;border-radius:12px;padding:4px 18px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.call{font-weight:900;font-size:clamp(26px,4vw,36px);letter-spacing:.04em;background:#14212b;color:#fff;border-radius:12px;padding:4px 18px;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .call small{font-size:15px;color:#cfe0ea;letter-spacing:0;font-weight:500}
 .nums{display:flex;gap:6px}
 .nums div{background:#14212b;color:#fff;border-radius:10px;padding:4px 10px;text-align:center;font-weight:900;font-size:30px;line-height:1.1}
@@ -87,13 +87,13 @@ main{padding:18px max(5cqw,16px) 40px}
 .pill.s{border-color:var(--a);background:light-dark(#fff3ec,#2a1d16)}
 .pill.r{border-color:var(--b);background:light-dark(#f3f0ff,#211c36)}
 .fig{position:relative;width:100%;max-width:540px;margin:0 auto}
-.fig svg{display:block;width:100%;height:auto;;margin:0 auto}
+.fig svg{display:block;width:100%;height:auto;max-height:74vh;margin:0 auto}
 #cap .nm.ta{color:var(--a)}#cap .nm.tb{color:var(--b)}#cap{margin:10px 2px 6px;font-weight:600;letter-spacing:.02em;font-size:18px;line-height:1.5}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin-top:6px;justify-content:center}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-1px;margin-right:5px}
 .btn.replay{width:34px;height:34px;min-height:34px;padding:0;display:grid;place-items:center;border-radius:50%;border-width:1.5px;color:var(--court);transition:background .15s}
 .btn.replay:hover{background:light-dark(#eaf1fa,#1d3346)}
-.text h2{font-size:clamp(24px,3.2cqw,32px);line-height:1.3;margin:4px 0 12px;font-weight:700;letter-spacing:.04em}
+.text h2{font-size:clamp(24px,3.2vw,32px);line-height:1.3;margin:4px 0 12px;font-weight:700;letter-spacing:.04em}
 .text .kicker{display:inline-block;font-size:17px;font-weight:600;letter-spacing:.03em;background:var(--ball);color:#1b2a00;border-radius:999px;padding:4px 14px;line-height:1.4}
 .text ul{padding-left:1.2em;margin:0 0 14px}.text li{margin:6px 0}
 .text p{margin:0 0 12px}
@@ -118,18 +118,18 @@ b,strong{font-weight:600;letter-spacing:.02em}
 .q h3{font-weight:600}
 .foot{margin-top:28px;font-size:15px;color:var(--soft)}
 
-table{table-layout:fixed}thead th:first-child,tbody th{width:5.4em;white-space:normal}th,td{padding:10px 8px}
+@media(max-width:600px){table{table-layout:fixed}thead th:first-child,tbody th{width:5.4em;white-space:normal}th,td{padding:10px 8px}}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:.75}}
 .hi{fill:var(--ball);opacity:0;pointer-events:none}
 .hi.on{animation:pulse 1.4s ease-in-out infinite}
 @keyframes ripple{from{r:4;opacity:.9}to{r:18;opacity:0}}
 .rip{fill:none;stroke:#fff;stroke-width:2;animation:ripple .7s ease-out forwards}
 @media(prefers-reduced-motion:reduce){.hi.on{animation:none;opacity:.5}.rip{display:none}}
-@container (max-width:420px){.bar{gap:8px}.bar .dots{grid-template-columns:repeat(7,28px);gap:5px}.bar .dots button{width:28px;height:28px}.bar .btn.icon{width:32px;height:32px;min-height:32px}.bar .btn.icon svg{width:16px;height:16px}.count{font-size:13px;line-height:18px}.ctl{gap:6px 8px}}
-@container (max-width:340px){.bar{flex-direction:column}}
+@media(max-width:420px){.bar{gap:8px}.bar .dots{grid-template-columns:repeat(7,28px);gap:5px}.bar .dots button{width:28px;height:28px}.bar .btn.icon{width:32px;height:32px;min-height:32px}.bar .btn.icon svg{width:16px;height:16px}.count{font-size:13px;line-height:18px}.ctl{gap:6px 8px}}
+@media(max-width:340px){.bar{flex-direction:column}}
 
 /* 逐格控制 */
-.figwrap{position:relative}
+@media(max-width:760px){.figwrap{position:relative}}
 #bdots{display:flex;gap:5px;position:absolute;z-index:2}
 .fig .arw{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:90px;border:0;background:none;padding:0;color:var(--court);display:grid;place-items:center;cursor:pointer}
 .fig .arw svg{width:19px;height:34px}
@@ -153,7 +153,7 @@ table{table-layout:fixed}thead th:first-child,tbody th{width:5.4em;white-space:n
 .goto{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font:inherit;font-weight:600;font-size:15px;min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--court);background:var(--card);color:var(--court);cursor:pointer;vertical-align:middle}
 /* 名詞提示 */
 .g{border:0;background:none;font:inherit;color:inherit;padding:0;cursor:help;border-bottom:2px dotted var(--court)}
-#gtip{position:absolute;z-index:30;max-width:min(280px,calc(100cqw - 24px));background:#14212b;color:#fff;font-size:15px;line-height:1.5;padding:8px 12px;border-radius:10px;box-shadow:0 8px 20px #0004;display:none}
+#gtip{position:absolute;z-index:30;max-width:min(280px,calc(100vw - 24px));background:#14212b;color:#fff;font-size:15px;line-height:1.5;padding:8px 12px;border-radius:10px;box-shadow:0 8px 20px #0004;display:none}
 #gtip.on{display:block}
 /* 結尾按鈕列 */
 .endrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -162,11 +162,11 @@ table{table-layout:fixed}thead th:first-child,tbody th{width:5.4em;white-space:n
 .sh{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700;text-decoration:none;font-size:12px;letter-spacing:.02em}
 .sh.line{background:#06c755}.sh.fb{background:#1877f2;font-size:22px;font-family:Arial,sans-serif}
 /* 手機標題縮小 */
-header{padding:9px 16px 8px}header h1{font-size:clamp(20px,calc((100cqw - 32px) / 12.5),28px);line-height:1.25}header p{font-size:14px;margin-top:4px}
+@media(max-width:600px){header{padding:14px 16px 12px}header h1{font-size:clamp(22px,calc((100vw - 32px) / 9.5),37px);line-height:1.25}header p{font-size:14px;margin-top:4px}}
 @media(prefers-reduced-motion:reduce){#bnext.hint{animation:none}.srv .ring{animation:none}}
-
-@container (max-width:480px){.legend{gap:4px 10px;font-size:13.5px}.legend i,.legend .rg{width:12px;height:12px;margin-right:4px}}
-.figwrap{padding:8px 8px 4px;border-radius:14px}#sb{margin-bottom:6px}.call{font-size:24px;padding:2px 14px}.nums div{font-size:24px}.pill{font-size:14px;padding:6px 10px}#cap{font-size:16px;margin:6px 4px 4px}.legend{margin-top:4px}
+@media(min-width:761px) and (max-width:1100px){.legend{gap:4px 10px;font-size:13.5px}}
+@media(max-width:480px){.legend{gap:4px 10px;font-size:13.5px}.legend i,.legend .rg{width:12px;height:12px;margin-right:4px}}
+@media(max-width:760px){.figwrap{padding:8px 8px 4px;border-radius:14px}#sb{margin-bottom:6px}.call{font-size:24px;padding:2px 14px}.nums div{font-size:24px}.pill{font-size:14px;padding:6px 10px}#cap{font-size:16px;margin:6px 4px 4px}.legend{margin-top:4px}}
 </style>
 </head>
 <body>
@@ -420,32 +420,19 @@ let capFixedW=0;
 function capHeight(){
  const el=$('#cap');const w=el.clientWidth;if(!w||w===capFixedW)return fitFig();capFixedW=w;
  const keep=el.dataset.raw||'';el.style.minHeight='';let h=0;
- S.forEach(s=>(s.beats||[]).forEach(b=>{setCap(b.cap||'');h=Math.max(h,el.getBoundingClientRect().height/RR())}));
+ S.forEach(s=>(s.beats||[]).forEach(b=>{setCap(b.cap||'');h=Math.max(h,el.getBoundingClientRect().height)}));
  el.style.minHeight=h+'px';setCap(keep);fitFig();
 }
 // 讓整張動畫圖卡（比分、球場、圖例、說明、控制鈕）剛好放進一個手機畫面
 // 用「網址列顯示時」的穩定螢幕高度來算：iPhone 滑動時網址列伸縮，動畫大小也不會跟著變
 let stableH=0,stableW=0;
-// 全部用手機排版：寬螢幕（電腦、平板）把手機版整頁等比例放大，置中顯示
-const ZW=420;let ZS=1,ZM=false;
-function applyZoom(){
- const w=innerWidth,h=innerHeight;ZM=w>560;ZS=ZM?Math.max(1,Math.min(w/ZW,h/720)):1;
- document.body.style.width=ZM?ZW+'px':'';document.body.style.margin=ZM?'0 auto':'';
- document.documentElement.style.zoom=ZS>1?ZS:'';
-}
-// 換算：有些瀏覽器量到的尺寸已經乘上放大倍數，這裡換回版面上的尺寸
-let rrProbe=null;
-function RR(){if(!rrProbe){rrProbe=document.createElement('div');rrProbe.style.cssText='position:absolute;left:-9999px;top:0;width:100px;height:100px;visibility:hidden';document.body.appendChild(rrProbe)}return rrProbe.getBoundingClientRect().height/100||1}
-applyZoom();
 function viewH(){
- if(ZM)return innerHeight/ZS;
  if(innerWidth!==stableW||!stableH){stableW=innerWidth;const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;height:100vh;height:100svh;width:0;visibility:hidden';document.body.appendChild(pr);stableH=pr.getBoundingClientRect().height||innerHeight;pr.remove()}
  return stableH;
 }
 function placeCtl(){
  const sv=$('#court'),fg=$('.fig'),fw=$('.figwrap');if(!fw.offsetHeight)return;
- const k=RR(),sc=q=>({left:q.left/k,right:q.right/k,top:q.top/k,width:q.width/k,height:q.height/k});
- const r=sc(sv.getBoundingClientRect()),b=sc(fg.getBoundingClientRect()),F=sc(fw.getBoundingClientRect());
+ const r=sv.getBoundingClientRect(),b=fg.getBoundingClientRect(),F=fw.getBoundingClientRect();
  const w=Math.min(r.width,r.height*276/610),l=r.left-b.left+(r.width-w)/2,rr=l+w;
  $('#bprev').style.left=Math.max(0,l/2-20)+'px';$('#bnext').style.left=Math.min(b.width-40,rr+(b.width-rr)/2-20)+'px';
  const d=$('#bdots');d.style.top=(r.top-F.top+2)+'px';const m=F.right-(r.left+(r.width+w)/2);d.style.right=Math.max(6,(m-d.offsetWidth)/2)+'px';
@@ -453,10 +440,9 @@ function placeCtl(){
 function fitFig(){
  const fw=$('.figwrap'),sv=$('#court');if(!fw||!fw.offsetHeight)return;
  sv.style.maxHeight='';
- const k=RR();
- const other=(fw.getBoundingClientRect().height-sv.getBoundingClientRect().height)/k;
+ const other=fw.getBoundingClientRect().height-sv.getBoundingClientRect().height;
  // 手機版：步驟編號＋動畫圖卡要一起放進一個畫面（上方留 16px）
- const nv=$('.nav').getBoundingClientRect().height/k+14+16;
+ const nv=innerWidth<=760?$('.nav').getBoundingClientRect().height+14+16:0;
  sv.style.maxHeight=Math.max(240,viewH()-other-nv-12)+'px';
  placeCtl();
 }
@@ -516,7 +502,7 @@ function fitCap(){const el=$('#cap');el.style.textWrap='';if(!el.textContent)ret
  // 避免最後一行只剩一兩個字（字的大小永遠不變）
  if(lineCount(el)>1&&lastLineChars(el)<=2){el.style.textWrap='pretty';if(lastLineChars(el)<=2){const t=el.dataset.raw||el.textContent;el.innerHTML=capHTML(t.slice(0,-3)+'\u2060'+t.slice(-3).split('').join('\u2060'))}}
 }
-addEventListener('resize',()=>{if(innerWidth===stableW&&!ZM)return;applyZoom();stableW=0;noOrphans($('#text'));if(S[cur].beats){capFixedW=0;capHeight()}});
+addEventListener('resize',()=>{if(innerWidth===stableW)return;noOrphans($('#text'));if(S[cur].beats){capFixedW=0;capHeight()}});
 // 關閉放大：雙擊不放大、兩指也不放大（iPhone Safari）
 ['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 const GL={'截擊':'球還沒落地，就直接在空中把球打回去。','換發':'發球權換到對手那一隊。','回發球':'接發球的人，把對方的發球打回去的那一球。'};
@@ -540,7 +526,7 @@ function wrapTerms(root){
   let n;while(n=w.nextNode()){const i=n.data.indexOf(term);if(i<0)continue;const after=n.splitText(i);after.splitText(term.length);const b=document.createElement('button');b.type='button';b.className='g';b.dataset.term=term;b.textContent=term;after.replaceWith(b);break}
  }
 }
-function showTip(b){const t=$('#gtip');t.textContent=GL[b.dataset.term];t.classList.add('on');const k=RR(),B=document.body.getBoundingClientRect(),q=b.getBoundingClientRect();const r={left:(q.left-B.left)/k,width:q.width/k,bottom:(q.bottom-B.top)/k};const w=t.offsetWidth,W=document.body.clientWidth;let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,W-w-12));t.style.left=x+'px';t.style.top=(r.bottom+8)+'px'}
+function showTip(b){const t=$('#gtip');t.textContent=GL[b.dataset.term];t.classList.add('on');const r=b.getBoundingClientRect();const w=t.offsetWidth;let x=r.left+scrollX+r.width/2-w/2;x=Math.max(12+scrollX,Math.min(x,scrollX+innerWidth-w-12));t.style.left=x+'px';t.style.top=(r.bottom+scrollY+8)+'px'}
 document.addEventListener('click',e=>{const b=e.target.closest('.g');if(b){showTip(b);e.stopPropagation()}else $('#gtip').classList.remove('on')});
 addEventListener('scroll',()=>$('#gtip').classList.remove('on'),{passive:true});
 const dots=$('#dots');
