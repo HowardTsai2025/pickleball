@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pickleball rules 匹克一下</title>
+<link rel="artifact-thumbnail" href="og.png">
+<meta property="og:title" content="匹克一下｜匹克球新手村">
+<meta property="og:description" content="想揪朋友打匹克球？先傳這個給他，看完就能一起上場！">
+<meta name="description" content="想揪朋友打匹克球？先傳這個給他，看完就能一起上場！">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="匹克一下">
+<meta property="og:locale" content="zh_TW">
+<meta name="application-name" content="匹克一下">
+<meta name="apple-mobile-web-app-title" content="匹克一下">
+<meta name="theme-color" content="#f5f0ea">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap">
+<style>
+/*
+VOICE: 親切的運動教練，在場邊用白板一步一步講給新朋友聽
+IDEA: 教練的戰術板——從上往下看的藍色球場，圓點是球員，球真的會飛、會彈地
+PICTURE: 一張會動的球場，佔畫面最大的位置，旁邊是當下這一步的說明
+COLOUR and TYPE: 球場藍＋場外綠，螢光黃綠的球當重點色；Noto Sans TC 粗體標題
+LAYOUT: 寬螢幕左球場右說明；手機上由上到下：標題、球場、說明、按鈕
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f1,#0d1820);--ink:light-dark(#14212b,#e8eef2);--soft:light-dark(#4d5d68,#a9b8c2);
+--card:light-dark(#ffffff,#16242e);--line:light-dark(#dbe3e6,#2a3b47);
+--court:#1f5ea8;--kitchen:#2f77c4;--grass:#2e7a52;--ball:#dff53c;--a:#ff7a3d;--b:#8a6cff;--ok:#1fae6a;--no:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+header{background:var(--court);color:#fff;padding:clamp(20px,3.5vw,40px) max(5vw,16px) clamp(18px,3vw,30px);position:relative;overflow:hidden}
+header h1{margin:0;font-size:clamp(35px,6.25vw,57px);line-height:1.2;font-weight:700;letter-spacing:.05em}
+header p{margin:8px 0 0;opacity:.92}
+header h1 .t1{display:block;white-space:nowrap}
+header .dot{position:absolute;right:max(5vw,16px);top:50%;width:clamp(54px,9vw,96px);aspect-ratio:1;transform:translateY(-50%);filter:drop-shadow(0 10px 14px #0005)}
+
+main{padding:18px max(5vw,16px) 40px}
+.nav{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-bottom:14px}
+.bar{display:flex;align-items:stretch;justify-content:space-between;gap:12px;padding:0 4px}
+.ctl{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-content:space-between;column-gap:8px;justify-items:center}
+.ctl .count{grid-column:1/3}
+.nav2{margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:760px){.nav{grid-template-columns:minmax(0,1fr)}}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--court);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--court);color:#fff}
+.btn.icon{width:36px;height:36px;min-height:36px;padding:0;display:grid;place-items:center;border-radius:50%;border-width:1.5px}
+.btn.icon svg{width:18px;height:18px}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.dots button:focus-visible,.opt:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.count{font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;font-weight:600;color:var(--soft);white-space:nowrap}
+.dots{display:grid;grid-template-columns:repeat(7,32px);gap:8px;justify-content:center}
+
+.dots button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 12px/1 inherit;cursor:pointer;padding:0}
+.dots button.on{background:var(--ball);border-color:#9fb10f;color:#1b2a00}
+.dots button.done{border-color:var(--court);color:var(--court)}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.stage.nofig{grid-template-columns:minmax(0,1fr)}
+.stage.nofig .figwrap{display:none}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.figwrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;position:sticky;top:10px}
+@media(max-width:760px){.figwrap{position:static}}
+#sb{display:flex;gap:8px;align-items:stretch;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.call{font-weight:900;font-size:clamp(26px,4vw,36px);letter-spacing:.04em;background:#14212b;color:#fff;border-radius:12px;padding:4px 18px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.call small{font-size:15px;color:#cfe0ea;letter-spacing:0;font-weight:500}
+.nums{display:flex;gap:6px}
+.nums div{background:#14212b;color:#fff;border-radius:10px;padding:4px 10px;text-align:center;font-weight:900;font-size:30px;line-height:1.1}
+.nums span{display:block;font-size:13px;font-weight:500;color:#cfe0ea;line-height:1.3;max-width:7em}
+.pill{border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.45;flex:1 1 180px;border:2px solid}
+.pill b{display:block;font-size:15px}
+.pill.s{border-color:var(--a);background:light-dark(#fff3ec,#2a1d16)}
+.pill.r{border-color:var(--b);background:light-dark(#f3f0ff,#211c36)}
+.fig{position:relative;width:100%;max-width:540px;margin:0 auto}
+.fig svg{display:block;width:100%;height:auto;max-height:74vh;margin:0 auto}
+#cap .nm.ta{color:var(--a)}#cap .nm.tb{color:var(--b)}#cap{margin:10px 2px 6px;font-weight:600;letter-spacing:.02em;font-size:18px;line-height:1.5}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin-top:6px;justify-content:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.btn.replay{width:34px;height:34px;min-height:34px;padding:0;display:grid;place-items:center;border-radius:50%;border-width:1.5px;color:var(--court);transition:background .15s}
+.btn.replay:hover{background:light-dark(#eaf1fa,#1d3346)}
+.text h2{font-size:clamp(24px,3.2vw,32px);line-height:1.3;margin:4px 0 12px;font-weight:700;letter-spacing:.04em}
+.text .kicker{display:inline-block;font-size:17px;font-weight:600;letter-spacing:.03em;background:var(--ball);color:#1b2a00;border-radius:999px;padding:4px 14px;line-height:1.4}
+.text ul{padding-left:1.2em;margin:0 0 14px}.text li{margin:6px 0}
+.text p{margin:0 0 12px}
+.tip{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ball);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:17px}
+.tip.warn{border-left-color:var(--no)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:16px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--court);color:#fff}
+thead th:nth-child(2){background:#c2551f}thead th:nth-child(3){background:#5b43c9}
+tbody th{font-weight:600}
+.quiz{display:grid;gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.q h3{margin:0 0 10px;font-size:18px;line-height:1.45}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.opt{font:inherit;text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:light-dark(#e7f8ef,#12301f)}
+.opt.wrong{border-color:var(--no);background:light-dark(#fdecec,#3a1719)}
+.why{margin:10px 0 0;font-size:16px;display:none}
+.q.answered .why{display:block}
+.score{font-weight:700;letter-spacing:.03em;font-size:20px;margin:6px 0 0}
+b,strong{font-weight:600;letter-spacing:.02em}
+.q h3{font-weight:600}
+.foot{margin-top:28px;font-size:15px;color:var(--soft)}
+
+@media(max-width:600px){table{table-layout:fixed}thead th:first-child,tbody th{width:5.4em;white-space:normal}th,td{padding:10px 8px}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:.75}}
+.hi{fill:var(--ball);opacity:0;pointer-events:none}
+.hi.on{animation:pulse 1.4s ease-in-out infinite}
+@keyframes ripple{from{r:4;opacity:.9}to{r:18;opacity:0}}
+.rip{fill:none;stroke:#fff;stroke-width:2;animation:ripple .7s ease-out forwards}
+@media(prefers-reduced-motion:reduce){.hi.on{animation:none;opacity:.5}.rip{display:none}}
+@media(max-width:420px){.bar{gap:8px}.bar .dots{grid-template-columns:repeat(7,28px);gap:5px}.bar .dots button{width:28px;height:28px}.bar .btn.icon{width:32px;height:32px;min-height:32px}.bar .btn.icon svg{width:16px;height:16px}.count{font-size:13px;line-height:18px}.ctl{gap:6px 8px}}
+@media(max-width:340px){.bar{flex-direction:column}}
+
+/* 逐格控制 */
+.tools{display:flex;justify-content:center;align-items:center;gap:12px;margin:2px 0 10px}
+#bdots{display:flex;gap:8px}
+#bdots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--court);background:transparent;padding:0;cursor:pointer;position:relative}
+#bdots button::before{content:"";position:absolute;inset:-14px}
+#bdots button.on{background:var(--court)}
+.btn.replay:disabled{opacity:.3;cursor:default}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+#bnext.hint{background:var(--court);color:#fff;animation:nudge 1.1s ease-in-out infinite}
+#court{touch-action:pan-y}
+/* 比分顏色 */
+.call .sep{font-style:normal;color:#8fa3b3;margin:0 .08em}
+/* 發球員光圈 */
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{display:none;transform-box:fill-box;transform-origin:center}
+.srv .ring{display:block;animation:spin 6s linear infinite}
+.legend .rg{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px dashed #b9cc12;vertical-align:-2px;margin-right:5px}
+/* 回到步驟 */
+.goto{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font:inherit;font-weight:600;font-size:15px;min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--court);background:var(--card);color:var(--court);cursor:pointer;vertical-align:middle}
+/* 名詞提示 */
+.g{border:0;background:none;font:inherit;color:inherit;padding:0;cursor:help;border-bottom:2px dotted var(--court)}
+#gtip{position:absolute;z-index:30;max-width:min(280px,calc(100vw - 24px));background:#14212b;color:#fff;font-size:15px;line-height:1.5;padding:8px 12px;border-radius:10px;box-shadow:0 8px 20px #0004;display:none}
+#gtip.on{display:block}
+/* 結尾按鈕列 */
+.endrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.shareopts{display:flex;align-items:center;gap:10px;margin-top:10px}
+.shareopts[hidden]{display:none}
+.sh{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700;text-decoration:none;font-size:12px;letter-spacing:.02em}
+.sh.line{background:#06c755}.sh.fb{background:#1877f2;font-size:22px;font-family:Arial,sans-serif}
+/* 手機標題縮小 */
+@media(max-width:600px){header{padding:14px 16px 12px}header h1{font-size:clamp(22px,calc((100vw - 32px) / 9.5),37px);line-height:1.25}header p{font-size:14px;margin-top:4px}}
+@media(prefers-reduced-motion:reduce){#bnext.hint{animation:none}.srv .ring{animation:none}}
+@media(min-width:761px) and (max-width:1100px){.legend{gap:4px 10px;font-size:13.5px}}
+@media(max-width:480px){.legend{gap:4px 10px;font-size:13.5px}.legend i,.legend .rg{width:12px;height:12px;margin-right:4px}}
+@media(max-width:760px){.figwrap{padding:8px 8px 4px;border-radius:14px}#sb{margin-bottom:6px}.call{font-size:24px;padding:2px 14px}.nums div{font-size:24px}.pill{font-size:14px;padding:6px 10px}#cap{font-size:16px;margin:6px 4px 4px}.tools{margin:0 0 4px}.legend{margin-top:4px}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="t1">匹克球新手村</span></h1>
+  
+</header>
+<main>
+  <div class="nav">
+   <div class="bar">
+    <div class="dots" id="dots" aria-label="跳到第幾步"></div>
+    <div class="ctl">
+      <button class="btn icon" id="prev" aria-label="上一步" title="上一步"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="btn primary icon" id="next" aria-label="下一步" title="下一步"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="count" id="count"></span>
+    </div>
+   </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="figwrap">
+      
+      <div class="fig">
+        <svg id="court" viewBox="-38 -114 276 610" role="img" aria-label="從上方看的匹克球場動畫">
+          <defs><pattern id="holes" patternContentUnits="objectBoundingBox" width="1" height="1"><rect width="1" height="1" fill="#dff53c"/><circle cx="0.5" cy="0.5" r=".09" fill="#7d8a10"/><circle cx="0.5" cy="0.2" r=".09" fill="#7d8a10"/><circle cx="0.5" cy="0.8" r=".09" fill="#7d8a10"/><circle cx="0.2" cy="0.5" r=".09" fill="#7d8a10"/><circle cx="0.8" cy="0.5" r=".09" fill="#7d8a10"/><circle cx="0.29" cy="0.29" r=".09" fill="#7d8a10"/><circle cx="0.71" cy="0.29" r=".09" fill="#7d8a10"/><circle cx="0.29" cy="0.71" r=".09" fill="#7d8a10"/><circle cx="0.71" cy="0.71" r=".09" fill="#7d8a10"/></pattern></defs><rect x="-40" y="-122" width="280" height="620" fill="#2e7a52"/><g id="sbg" aria-live="polite"></g>
+          <rect x="0" y="0" width="200" height="440" fill="#1f5ea8"/>
+          <rect x="0" y="150" width="200" height="140" fill="#2f77c4"/>
+          <rect class="hi" data-k="kitT" x="0" y="150" width="200" height="70"/>
+          <rect class="hi" data-k="kitB" x="0" y="220" width="200" height="70"/>
+          <rect class="hi" data-k="boxTL" x="0" y="0" width="100" height="150"/>
+          <rect class="hi" data-k="boxTR" x="100" y="0" width="100" height="150"/>
+          <rect class="hi" data-k="boxBL" x="0" y="290" width="100" height="150"/>
+          <rect class="hi" data-k="boxBR" x="100" y="290" width="100" height="150"/>
+          <g stroke="#fff" stroke-width="2.5" fill="none">
+            <rect x="0" y="0" width="200" height="440"/>
+            <line x1="0" y1="150" x2="200" y2="150"/><line x1="0" y1="290" x2="200" y2="290"/>
+            <line x1="100" y1="0" x2="100" y2="150"/><line x1="100" y1="290" x2="100" y2="440"/>
+          </g>
+          <line x1="-10" y1="220" x2="210" y2="220" stroke="#0b1620" stroke-width="5"/>
+          <line x1="-10" y1="220" x2="210" y2="220" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="-10" cy="220" r="4" fill="#0b1620"/><circle cx="210" cy="220" r="4" fill="#0b1620"/>
+          <g id="lbl" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" style="display:none">
+            <text x="100" y="190">廚房（非截擊區）</text><text x="100" y="260">廚房（非截擊區）</text>
+            <text x="50" y="80">發球區</text><text x="150" y="80">發球區</text>
+            <text x="50" y="370">發球區</text><text x="150" y="370">發球區</text>
+          </g>
+          <text x="100" y="-28" text-anchor="middle" font-size="15" font-weight="700" fill="#efe6ff">B隊</text>
+          <text x="100" y="487" text-anchor="middle" font-size="15" font-weight="700" fill="#ffe2d3">A隊</text>
+          <g id="players"></g>
+          <g id="marks"></g>
+          <ellipse id="shadow" rx="5" ry="2.5" fill="#0006" style="display:none"/>
+          <circle id="ball" r="7" fill="url(#holes)" stroke="#7d8a10" stroke-width="1" style="display:none"/>
+        </svg>
+      </div>
+      <div class="legend"><span><i style="background:var(--a)"></i>A隊：平、安</span><span><i style="background:var(--b)"></i>B隊：喜、樂</span><span><i class="rg" style="background:none"></i>發球員</span></div>
+      <p id="cap" aria-live="polite"></p>
+      <div class="tools"><button class="btn replay" id="bprev" aria-label="上一個畫面" title="上一個畫面"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="bdots" aria-label="這一步的第幾個畫面"></div><button class="btn replay" id="bnext" aria-label="下一個畫面" title="下一個畫面"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+    <div class="text" id="text"></div>
+  </div>
+  <p class="foot">依 2026 年 USA Pickleball 官方規則書整理。「落地得分制」目前是官方允許的暫行選項，各地球友習慣不同，開打前先說好用哪一種算分方式。左右以「自己面向球網」來看：圖中 A隊 的右邊在畫面右側，B隊 面向下方，所以 B隊 的右邊在畫面左側。</p>
+  <div class="nav nav2">
+   <div class="bar">
+    <div class="dots" id="dots2" aria-label="跳到第幾步"></div>
+    <div class="ctl">
+      <button class="btn icon" id="prev2" aria-label="上一步" title="上一步"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="btn primary icon" id="next2" aria-label="下一步" title="下一步"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="count" id="count2"></span>
+    </div>
+   </div>
+  </div>
+</main>
+<div id="gtip" role="tooltip"></div>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P0={平:[150,425],安:[50,425],喜:[50,15],樂:[150,15]};
+const COL={平:'#ff7a3d',安:'#ff7a3d',喜:'#8a6cff',樂:'#8a6cff'};
+const TC={A:'#ff9a66',B:'#b6a1ff'};
+const callBox=(c,n,t)=>{let i=0;const h=c.split(/(\s*[-:]\s*)/).map(p=>{if(/^\s*[-:]\s*$/.test(p))return `<tspan fill="#8aa0ad" dx="3" dy="0">${p.trim()}</tspan><tspan dx="3"></tspan>`;const tm=i===0?t:i===1?(t==='A'?'B':t==='B'?'A':null):null;i++;return `<tspan fill="${tm?TC[tm]:'#fff'}">${p}</tspan>`}).join('');return `<rect class="sbbg" rx="10" fill="#14212b"/><text class="sbt" x="100" y="-66" text-anchor="middle" font-size="28" font-weight="800" letter-spacing="1">${h}${n?`<tspan dx="10" font-size="15" font-weight="600" fill="#dff53c" dy="-3">${n}</tspan>`:''}</text>`};
+
+const S=[
+{k:'基本規則 1',t:'場地長什麼樣？',beats:[
+ {lbl:1,hi:['kitT','kitB'],cap:'網子兩邊各有一塊「廚房」（正式名稱：非截擊區）。',hold:2600},
+ {lbl:1,hi:['boxTL','boxTR','boxBL','boxBR'],cap:'廚房後面左右各一塊「發球區」，中間用中線分開。',hold:2600},
+ {lbl:1,cap:'球落在線上算界內。唯一例外：發球落在廚房線上，算失誤。',hold:2600}],
+ body:`<ul><li>球場長 13.41 公尺、寬 6.10 公尺，<b>跟羽球雙打場一樣大</b>。</li><li>網子兩邊各一塊<b>「廚房」</b>。這個名字很好記：等一下會講到，廚房裡有特別規定。</li><li>廚房後面左右各一塊<b>「發球區」</b>，發球就是要打進這裡。</li><li>球壓到線算<b>界內</b>（好球）。只有發球落在廚房線上算失誤。</li></ul>`},
+{k:'基本規則 2',t:'怎麼發球？',beats:[
+ {pos:{平:[150,465],安:[50,425],喜:[50,15],樂:[150,140]},hi:['boxTL'],cap:'平站在底線後面、場地右半邊，準備發球。目標：斜對角的發球區（黃色那塊）。',hold:1800},
+ {hi:['boxTL'],ball:[[150,455],[55,62,1],[48,22]],mk:[{x:55,y:62,k:'ok',t:'好球'}],cap:'由下往上揮拍，球飛過網子、落在斜對角的發球區 → 好球。',hold:1800},
+ {ball:[[150,455],[72,196,1]],mk:[{x:72,y:196,k:'no',t:'落在廚房'}],cap:'發球落在廚房裡（包含廚房線） → 失誤，這一球輸了。',hold:2000}],
+ body:`<ul><li>發球時<b>雙腳都要在底線後面</b>，不能踩線。</li><li>兩種發法任選：<br>① <b>由下往上揮</b>，擊球點在腰部以下。<br>② <b>讓球自然掉到地上彈起來</b>再打（落地發球，對新手最簡單）。</li><li>要打到<b>斜對角</b>的發球區，不能落在廚房裡。</li><li>每次只有<b>一次機會</b>，沒有「第二發」。</li><li>發球擦到網子，只要落在正確的發球區，就<b>繼續打</b>，不用重發。</li></ul>`},
+{k:'基本規則 3',t:'雙彈跳規則：前兩球都要先落地',beats:[
+ {pos:{平:[150,465],安:[50,425],喜:[50,15],樂:[150,140]},cap:'規則：發球之後，前兩球都一定要等球「彈地一次」才能打。',hold:1800},
+ {ball:[[150,455],[55,62,1],[50,24]],mk:[{x:55,y:62,k:'num',t:'1'}],cap:'第 1 次彈地：接發球的喜，要等發球落地彈起來才能打。',hold:1600},
+ {pos:{平:[150,425],喜:[50,140]},ball:[[50,24],[140,382,1],[150,418]],mk:[{x:140,y:382,k:'num',t:'2'}],cap:'第 2 次彈地：發球方的平，也要等回球落地彈起來才能打。',hold:1600},
+ {ball:[[150,418],[146,148],[70,340,1],[62,410]],mk:[{x:146,y:148,k:'ok',t:'可以截擊了'}],cap:'兩次彈地都完成後，就可以不等落地，直接在空中打（叫做「截擊」）。',hold:2400}],
+ body:`<p>這是匹克球最特別的規則，也是新手最常犯規的地方。</p><ul><li><b>第 1 球</b>（發球）：接球的人要等它彈地一次。</li><li><b>第 2 球</b>（回發球）：發球的那隊也要等它彈地一次。</li><li>從<b>第 3 球</b>開始：可以等它落地再打，也可以直接在空中打。</li></ul><div class="tip">為什麼要這樣？讓發球方沒辦法一發完就衝到網前搶攻，比賽才不會一面倒。所以發球方打完前兩球之前，通常會先待在後面。</div>`},
+{k:'基本規則 4',t:'廚房規則：在廚房裡不能截擊',beats:[
+ {pos:{平:[150,425],安:[60,268],喜:[50,140],樂:[150,140]},hi:['kitB'],cap:'安站進了廚房（黃色區域）。',hold:1600},
+ {hi:['kitB'],ball:[[50,140],[60,262],[80,120]],mk:[{x:60,y:262,k:'no',t:'截擊犯規'}],cap:'安在廚房裡，沒等球落地就直接打 → 犯規，輸掉這一球。',hold:2200},
+ {pos:{安:[60,306]},hi:['kitB'],ball:[[50,140],[60,300],[80,120]],mk:[{x:60,y:300,k:'ok',t:'線外可以截擊'}],cap:'退到廚房線外面，就可以不等落地直接打。',hold:2200},
+ {pos:{安:[60,262]},hi:['kitB'],ball:[[50,140],[70,246,1],[60,258],[90,110]],mk:[{x:70,y:246,k:'ok',t:'先彈地再打'}],cap:'球先彈地一次，就算站在廚房裡也可以打。',hold:2400}],
+ body:`<p>記一句話就好：<b>腳在廚房裡（包括踩到廚房線），就不能在球落地前打。</b></p><ul><li>球<b>先彈地</b>再打 → 在廚房裡打沒問題。</li><li>人可以隨時走進廚房，只是在裡面不能截擊。</li><li>截擊時人在線外，但打完<b>衝過頭、踩進廚房</b>，也算犯規。</li></ul><div class="tip">這個規則讓大家沒辦法一直站在網前殺球，所以匹克球常看到雙方在網前輕輕「吊小球」的畫面。</div>`},
+{k:'基本規則 5',t:'什麼時候算輸掉這一球？',beats:[
+ {pos:{平:[150,425],安:[50,425],喜:[50,140],樂:[150,140]},ball:[[150,418],[216,70,1]],mk:[{x:216,y:70,k:'no',t:'出界'}],cap:'打出界：球落在線外面。',hold:1900},
+ {ball:[[150,418],[120,221]],mk:[{x:120,y:221,k:'no',t:'沒過網'}],cap:'打到網子、球沒過去。',hold:1900},
+ {pos:{平:[30,300]},ball:[[50,140],[140,382,1],[150,412,1],[158,440]],mk:[{x:150,y:412,k:'no',t:'彈了兩次'}],cap:'球在自己這邊彈地兩次還沒打回去。',hold:1900},
+ {pos:{平:[150,425],安:[60,266]},ball:[[150,140],[60,260]],mk:[{x:60,y:260,k:'no',t:'廚房截擊'}],cap:'站在廚房裡截擊。',hold:1900}],
+ body:`<p>每一球（叫做「一分球」或 rally）打到有人犯錯為止。犯錯的那隊就輸了這一球：</p><ul><li>把球打<b>出界</b>。</li><li>球<b>沒過網</b>。</li><li>球在自己這邊<b>彈地兩次</b>。</li><li>前兩球<b>沒等彈地就打</b>（違反雙彈跳）。</li><li>在<b>廚房裡截擊</b>。</li><li>發球失誤：發錯區、落在廚房、腳踩線。</li><li>球打到自己或隊友的身體、衣服。</li></ul><p>輸掉一球之後怎麼算分？有兩種方式，下一步告訴你。</p>`},
+{k:'計分 0',t:'兩種算分方式：先看差在哪',beats:[
+ {pos:{平:[150,465],安:[50,425],喜:[50,15],樂:[150,140]},sb:'',ball:[[150,455],[55,62,1],[50,24],[140,382,1],[150,418],[218,96,1]],mk:[{x:218,y:96,k:'no',t:'A隊出界'}],cap:'平發球，打了幾拍之後，A隊把球打出界 → 接球的 B隊贏了這一球。',hold:1700},
+ {cap:'同一球：發球得分制 → B隊只拿回發球權；落地得分制 → B隊得 1 分＋發球權。',hold:3600}],
+ body:`<p>匹克球有兩種算分方式，開打前要先說好用哪一種：</p><div class="tip"><b>① 發球得分制</b>（傳統、最常見）<br>只有<b>發球的那隊</b>贏球才能得分。接球的那隊贏了，只是換他們發球。</div><div class="tip"><b>② 落地得分制</b>（又叫每球得分制）<br><b>每一球</b>打完都有人得分，誰贏誰得分，跟誰發球無關。打起來比較快。</div><p>接下來三步先講發球得分制，再講落地得分制。</p>`},
+{k:'發球得分制 1',t:'為什麼要喊三個數字？',beats:[
+ {pos:{平:[150,465],安:[50,425],喜:[50,15],樂:[150,140]},sb:callBox('4-2-1','','A'),mk:[{x:150,y:465,k:'say',t:'4-2-1！'}],cap:'平發球前大聲喊「4-2-1」：我們 4 分、你們 2 分、我是第 1 位發球員。',hold:2400},
+ {sb:callBox('4-2-1','','A'),ball:[[150,455],[55,62,1],[48,22]],cap:'喊完才發球。先講自己這隊的分數。',hold:2200}],
+ body:`<p>雙打用發球得分制時，發球前要喊<b>三個數字</b>：</p><ul><li><b>第 1 個</b>：發球隊（自己這隊）的分數</li><li><b>第 2 個</b>：接球隊（對手）的分數</li><li><b>第 3 個</b>：現在是這一輪的<b>第 1 位</b>還是<b>第 2 位</b>發球員</li></ul><div class="tip">例子：你們 6 分、對手 3 分，輪到隊上第二個人發 → 喊「6-3-2」。</div><p>為什麼需要第三個數字？因為每一隊<b>兩個人都可以輪流發</b>，下一步就是在講這個。</p>`},
+{k:'發球得分制 2',t:'發球權怎麼輪？',beats:[
+ {pos:{平:[150,465],安:[50,425],喜:[50,15],樂:[150,140]},sb:callBox('4-2-1','','A'),ball:[[150,455],[55,62,1],[50,24],[140,382,1],[150,425],[160,70,1],[166,30]],mk:[{x:160,y:70,k:'ok',t:'A隊贏'}],cap:'平發球，A隊贏了這一球 → A隊得 1 分。',hold:1500},
+ {pos:{平:[50,465],安:[150,425],喜:[50,140],樂:[150,15]},sb:callBox('5-2-1','','A'),cap:'得分後，平和隊友安「左右交換」，平換到左邊繼續發球。',hold:2200},
+ {ball:[[50,455],[150,62,1],[150,24],[100,432,1],[104,490]],mk:[{x:100,y:432,k:'no',t:'A隊沒接到'}],cap:'這次 A隊輸了 → 不得分、也不換位置。不過 A隊還有第二位發球員！',hold:1900},
+ {pos:{平:[50,425],安:[150,465],喜:[50,15],樂:[150,140]},sb:callBox('5-2-2','','A'),ball:[[150,455],[55,62,1],[50,24],[150,330,1],[150,418],[132,222]],mk:[{x:132,y:222,k:'no',t:'A隊掛網'}],cap:'換隊友安發，安站在哪邊就從哪邊發，喊「5-2-2」。這球又輸了……',hold:2000},
+ {pos:{平:[50,300],安:[150,425],喜:[50,-25],樂:[150,15]},sb:callBox('2-5-1','','B'),ball:[[50,-15],[150,382,1],[150,418]],cap:'兩人都輸了 → 換發。B隊右邊的喜是第 1 位發球員，喊「2-5-1」。',hold:2600}],
+ body:`<p>發球得分制的雙打，<b>每隊兩個人都可以發球</b>：</p><ul><li>發球員贏了 → 得 1 分，跟隊友<b>左右交換</b>，同一個人繼續發。</li><li>發球員輸了 → 不得分、不交換位置，換<b>隊友</b>發（第 3 個數字變成 2）。</li><li>隊友也輸了 → <b>換發</b>，換對方發球。</li><li>換發後，由那隊<b>站在右邊</b>的人先發，他就是「第 1 位」。</li></ul><div class="tip">注意：「第 1、第 2 位」每輪重新算，不是固定某個人。誰在換發時站右邊，誰就是第 1 位。</div><div class="tip warn">接球的那隊贏了球，<b>不得分，也不換位置</b>。</div>`},
+{k:'發球得分制 3',t:'開局為什麼喊「0-0-2」？站左還是站右？',beats:[
+ {pos:{平:[150,465],安:[50,425],喜:[50,15],樂:[150,140]},sb:callBox('0-0-2','開局','A'),mk:[{x:150,y:465,k:'say',t:'0-0-2！'}],cap:'比賽第一球，平從右邊發，喊「0-0-2」。',hold:2000},
+ {ball:[[150,455],[55,62,1],[50,24],[40,402,1],[30,470]],mk:[{x:40,y:402,k:'no',t:'A隊輸'}],cap:'平輸了這一球。因為開局只給一位發球員，所以直接換發，安不用發。',hold:2000},
+ {pos:{平:[150,425],安:[50,300],喜:[50,-25],樂:[150,15]},sb:callBox('0-0-1','','B'),ball:[[50,-15],[150,382,1],[150,418]],cap:'B隊拿到發球權，喊「0-0-1」。從這裡開始，兩隊每輪都有兩位發球員。',hold:2200},
+ {cap:'只要記一句：自己隊得分就交換，沒得分就不動。A隊剛剛沒得分，所以平和安不動。',hold:3400}],
+ body:`<ul><li>先發球的隊伍有點占便宜，所以規定：<b>開局第一輪只有一個人能發球</b>。</li><li>這個人一開始就當作「第 2 位」，所以喊<b>「0-0-2」</b>。他一輸，就直接換發。</li><li>之後每一輪，兩隊都有兩位發球員（第 1 位喊 1、第 2 位喊 2）。</li></ul><div class="tip"><b>換位只要記一句</b><br>自己隊<b>得分就交換</b>，沒得分就<b>不動</b>。</div>`},
+{k:'落地得分制',t:'落地得分制：每一球都有人得分',beats:[
+ {pos:{平:[150,465],安:[50,425],喜:[50,15],樂:[150,140]},sb:callBox('0-0','開局','A'),ball:[[150,455],[55,62,1],[50,24],[140,382,1],[150,425],[160,70,1],[166,30]],mk:[{x:160,y:70,k:'ok',t:'A隊贏'}],cap:'開局喊「0-0」（只有兩個數字）。平從右邊發，A隊贏了 → A隊得 1 分。',hold:1500},
+ {pos:{平:[50,465],安:[150,425],喜:[50,140],樂:[150,15]},sb:callBox('1-0','','A'),ball:[[50,455],[150,62,1],[150,24],[100,432,1],[104,490]],mk:[{x:100,y:432,k:'no',t:'A隊輸'}],cap:'平和安交換，平從左邊發。這球 A隊輸了 → B隊得 1 分，而且馬上換 B隊發球。',hold:2000},
+ {pos:{平:[50,300],安:[150,425],喜:[150,140],樂:[50,-25]},sb:callBox('1-1','','B'),cap:'B隊得分 → 喜和樂交換，換好後右邊的樂發球，喊「1-1」。',hold:2600},
+ {ball:[[50,-15],[150,382,1],[150,418],[60,140],[30,402,1],[24,470]],mk:[{x:30,y:402,k:'no',t:'A隊輸'}],cap:'B隊又贏了這球 → B隊得 1 分，變成 2 分。',hold:1600},
+ {pos:{平:[50,425],安:[150,300],喜:[50,140],樂:[150,-25]},sb:callBox('2-1','','B'),cap:'B隊得分 → 兩人再交換。樂換到左邊，繼續發球，喊「2-1」。',hold:2600}],
+ body:`<ul><li><b>每一球</b>打完，贏的那隊就得 1 分，不管是誰發球。</li><li>喊分只有<b>兩個數字</b>：發球隊分數、接球隊分數（開局是「0-0」）。</li><li>每隊每輪<b>只有一位發球員</b>：發球隊一輸球，就換對方發，沒有「第 2 位」。</li><li><b>哪一隊得分，那一隊兩個人就左右交換</b>。換發時，由交換後站在右邊的人發球。</li><li><b>跟羽球不一樣！</b>接球隊贏球得分時，也一樣要先交換位置，再由右邊的人發球。</li></ul>`},
+{k:'贏得一局',t:'打到幾分算贏？',beats:[
+ {pos:{平:[150,425],安:[50,425],喜:[50,15],樂:[150,15]},sb:callBox('10 : 10','還沒結束','A'),cap:'假設打 11 分制，兩隊打到 10 比 10。',hold:2000},
+ {sb:callBox('11 : 10','還沒贏','A'),cap:'先到 11 分，可是只贏 1 分 → 還不算贏，繼續打。',hold:2200},
+ {sb:callBox('12 : 10','贏了！','A'),cap:'領先 2 分 → 這一局結束，贏了！',hold:2600}],
+ body:`<div class="tip"><b>發球得分制</b><br>一般打到 <b>11 分</b>，而且要<b>贏 2 分以上</b>才算贏（比賽有時打 15 或 21 分）。<br>因為只有發球隊能得分，最後一分也一定是在自己發球時拿下。</div><div class="tip"><b>落地得分制</b><br>常見打到 <b>11、15 或 21 分</b>，開打前先說好，一樣要<b>贏 2 分以上</b>。<br>每球都計分，所以接球隊也可以直接拿下最後一分。</div><p>正式比賽通常是三局兩勝。平常跟朋友打，一局一局玩就好。</p>`},
+{k:'整理',t:'兩種算分方式，一張表看懂',nofig:1,body:`<div class="scroll"><table class="stack"><thead><tr><th>比較項目</th><th>發球得分制</th><th>落地得分制</th></tr></thead><tbody>
+<tr><th>誰能得分</th><td>只有發球的那隊</td><td>每一球的贏家都得分</td></tr>
+<tr><th>喊分</th><td>三個數字：我方-對方-第幾位發球</td><td>兩個數字：我方-對方</td></tr>
+<tr><th>每輪幾位發球員</th><td>兩位（開局只有一位）</td><td>一位</td></tr>
+<tr><th>開局喊分</th><td>0-0-2</td><td>0-0</td></tr>
+<tr><th>什麼時候換發</th><td>兩位發球員都輸球</td><td>發球隊一輸球</td></tr>
+<tr><th>誰要左右交換</th><td>發球隊得分時交換</td><td>哪隊得分，哪隊交換</td></tr>
+<tr><th>打到幾分</th><td>通常 11 分，贏 2 分</td><td>11、15 或 21 分，贏 2 分</td></tr>
+<tr><th>適合</th><td>一般休閒、多數球場</td><td>想打快一點、時間固定的場合</td></tr>
+</tbody></table></div><div class="tip">兩種制度都一樣：雙彈跳規則、廚房規則、發球要打斜對角、得分就交換，沒得分不動。</div>`},
+{k:'小測驗',t:'考考自己！',nofig:1,quiz:1,body:''},
+{k:'重點回顧',t:'一頁看完所有重點',nofig:1,body:`<div class="tip"><b>場地</b><br>跟羽球雙打場一樣大。網子兩邊各有一塊「廚房」，後面是左右兩個發球區。</div>
+<div class="tip"><b>發球</b><br>雙腳在底線後面，由下往上打（或讓球落地彈起再打），打到斜對角的發球區，不能落在廚房。只有一次機會。</div>
+<div class="tip"><b>雙彈跳規則</b><br>發球和回發球都要先彈地一次才能打，第 3 球開始才可以截擊。</div>
+<div class="tip"><b>廚房規則</b><br>腳在廚房裡（包括踩線），不能在球落地前打。</div>
+<div class="tip"><b>發球得分制</b><br>只有發球隊能得分。喊三個數字：我方－對方－第幾位發球，開局喊「0-0-2」。兩位發球員都輸了才換發。</div>
+<div class="tip"><b>落地得分制</b><br>每一球都有人得分。喊兩個數字：我方－對方，開局喊「0-0」。發球隊一輸就換發。</div>
+<div class="tip"><b>怎樣算贏</b><br>通常打到 11 分，而且要贏 2 分以上。開打前先說好用哪一種算分方式。</div>
+<div class="endrow"><button class="btn primary" id="restart">從第 1 步重新看</button><button class="btn icon" id="share" aria-label="分享" title="分享"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="shareopts" id="shareopts" hidden><a class="sh line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fclaude.ai%2Fartifact%2FWLmAarBqjGaWvpAyJrSL4T" target="_blank" rel="noopener" aria-label="分享到 LINE" title="分享到 LINE">LINE</a><a class="sh fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fclaude.ai%2Fartifact%2FWLmAarBqjGaWvpAyJrSL4T" target="_blank" rel="noopener" aria-label="分享到 Facebook" title="分享到 Facebook">f</a><button class="btn icon" id="copy" aria-label="複製連結" title="複製連結"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><input id="copyurl" readonly hidden style="width:100%;margin-top:8px;font:inherit;font-size:15px;padding:8px;border-radius:8px;border:1px solid var(--line)">`}
+];
+const QZ=[
+ {q:'發球得分制，現在喊「5-3-1」。發球隊贏了這一球，下一球要喊什麼？',o:['6-3-1','5-4-1','6-3-2','5-3-2'],a:0,w:'發球隊贏球就得 1 分（5 變 6），還是同一個人繼續發，所以是「6-3-1」。',go:7},
+ {q:'發球得分制，現在喊「5-3-1」。發球隊輸了這一球，下一球要喊什麼？',o:['5-4-1','3-5-1','5-3-2','5-3-1'],a:2,w:'接球隊贏了不得分。發球隊還有第二位發球員，所以換隊友發，喊「5-3-2」。',go:7},
+ {q:'落地得分制，發球隊喊「5-3」。這一球發球隊輸了，接下來呢？',o:['發球隊繼續發，喊「5-4」','換對方發，喊「4-5」','換對方發，喊「3-5」','換隊友發，喊「5-3-2」'],a:1,w:'落地得分制每球都計分：對方從 3 分變 4 分，並拿到發球權。喊分先講發球隊自己的分數，所以是「4-5」。',go:9},
+ {q:'對方發球過來，你可以不等球落地就直接打回去嗎？',o:['可以，越快越好','不行，要等球彈地一次','只有站在廚房外面才可以'],a:1,w:'雙彈跳規則：發球和回發球都一定要先彈地一次才能打。',go:2},
+ {q:'你站在廚房裡，球已經彈地一次了，可以打嗎？',o:['可以','不行','要先走出廚房才能打'],a:0,w:'廚房裡只是不能截擊（不能在球落地前打）。球先彈地再打，完全沒問題。',go:3},
+ {q:'發球落在對面的廚房線上，算什麼？',o:['好球，壓線算界內','失誤','重發一次'],a:1,w:'這是唯一的例外：發球落在廚房線上算失誤。其他時候球壓線都算界內。',go:1}
+];
+let cur=0,run=0;
+const players={};
+const g=$('#players');
+for(const n of Object.keys(P0)){
+ const e=document.createElementNS(NS,'g');
+ e.innerHTML=`<circle class="ring" r="23" fill="none" stroke="#dff53c" stroke-width="3" stroke-dasharray="7 5"/><circle r="17" fill="${COL[n]}" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">${n}</text>`;
+ g.appendChild(e);players[n]={el:e,p:[...P0[n]]};
+}
+const place=n=>{const p=players[n].p;players[n].el.setAttribute('transform',`translate(${p[0]},${p[1]})`)};
+Object.keys(players).forEach(place);
+const ball=$('#ball'),sh=$('#shadow');
+const wait=(ms,my)=>new Promise(r=>setTimeout(()=>r(my===run),reduce?Math.min(ms,1200):ms));
+const tween=(ms,fn,my)=>new Promise(res=>{if(reduce||!ms){fn(1);return res(my===run)}const t0=performance.now();const f=now=>{if(my!==run)return res(false);const t=Math.min(1,(now-t0)/ms);fn(t);t<1?requestAnimationFrame(f):res(true)};requestAnimationFrame(f)});
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+async function moveTo(pos,my){
+ if(!pos)return true;const from={};for(const n in pos)from[n]=[...players[n].p];
+ return tween(600,t=>{const e=ease(t);for(const n in pos){players[n].p=[from[n][0]+(pos[n][0]-from[n][0])*e,from[n][1]+(pos[n][1]-from[n][1])*e];place(n)}},my);
+}
+function setBall(x,y,h){ball.style.display='';sh.style.display='';ball.setAttribute('cx',x);ball.setAttribute('cy',y-h*14);ball.setAttribute('r',7+h*3);sh.setAttribute('cx',x);sh.setAttribute('cy',y+3)}
+function ripple(x,y){const c=document.createElementNS(NS,'circle');c.setAttribute('class','rip');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4);$('#marks').appendChild(c);setTimeout(()=>c.remove(),800)}
+async function flyBall(path,my){
+ for(let i=0;i<path.length-1;i++){
+  const a=path[i],b=path[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),ms=Math.max(260,Math.min(1100,d*2.6));
+  const ok=await tween(ms,t=>setBall(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,Math.sin(Math.PI*t)*Math.min(1,d/160)),my);
+  if(!ok)return false;
+  if(b[2])ripple(b[0],b[1]);
+ }
+ return true;
+}
+let placed=[];
+function hitsCircle(b,cx,cy,r){const nx=Math.max(b.x,Math.min(cx,b.x+b.w)),ny=Math.max(b.y,Math.min(cy,b.y+b.h));return (nx-cx)**2+(ny-cy)**2<r*r}
+function boxClash(b){
+ if(b.x<-38||b.x+b.w>238||b.y<-56||b.y+b.h>496)return 1e9;
+ let c=0;for(const n in players){const [px,py]=players[n].p;if(hitsCircle(b,px,py,23))c+=10}
+ for(const o of placed){if(b.x<o.x+o.w&&b.x+b.w>o.x&&b.y<o.y+o.h&&b.y+b.h>o.y)c+=10}
+ return c}
+function mark(m){
+ const e=document.createElementNS(NS,'g');
+ const col=m.k==='ok'?'#1fae6a':m.k==='no'?'#e5484d':m.k==='num'?'#dff53c':'#ffffff';
+ const sym=m.k==='ok'?'✓':m.k==='no'?'✕':m.k==='num'?m.t:'';
+ let h='',x=m.x,y=m.y;
+ if(m.k!=='say'){
+  // 圖示若壓到球員，就往旁邊挪到空的位置
+  const opts=[[0,0],[0,-32],[0,32],[32,0],[-32,0],[26,-26],[-26,-26],[26,26],[-26,26]];
+  let best=null;for(const [dx,dy] of opts){const b={x:x+dx-13,y:y+dy-13,w:26,h:26};const c=boxClash(b);if(!best||c<best.c)best={c,x:x+dx,y:y+dy};if(c===0)break}
+  x=best.x;y=best.y;placed.push({x:x-13,y:y-13,w:26,h:26});
+  h+=`<circle cx="${x}" cy="${y}" r="12" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="700" fill="${m.k==='num'?'#1b2a00':'#fff'}">${sym}</text>`;
+ }
+ if(m.k!=='num'){
+  const w=m.t.length*15+18,H=28;
+  const c=m.k==='say'
+   ?[[x-w/2,y-60],[x-w/2,y+26],[x+24,y-14],[x-24-w,y-14],[x-w/2,y-94],[x-w/2,y+60]]
+   :[[x+16,y-14],[x-16-w,y-14],[x-w/2,y-46],[x-w/2,y+18],[x-w/2,y-80],[x-w/2,y+52]];
+  let best=null;for(const [bx,by] of c){const b={x:bx,y:by,w,h:H};const k=boxClash(b);if(!best||k<best.k)best={k,b};if(k===0)break}
+  const b=best.b;placed.push(b);
+  h+=`<rect x="${b.x}" y="${b.y}" width="${w}" height="${H}" rx="14" fill="${m.k==='say'?'#fff':'#0b1620'}" opacity=".95"/><text x="${b.x+w/2}" y="${b.y+19}" text-anchor="middle" font-size="15" font-weight="600" fill="${m.k==='say'?'#14212b':'#fff'}">${m.t}</text>`;
+ }
+ e.innerHTML=h;$('#marks').appendChild(e);
+}
+const META={
+ 0:{hl:[[1],[2],[3]]},
+ 1:{srv:'平',hl:[[0],[1,2],[2]]},
+ 2:{srv:'平',hl:[[0],[1],[2],[3]]},
+ 3:{hl:[[0],[0],[0],[1]]},
+ 4:{hl:[[1],[2],[3],[5]]},
+ 5:{srv:'平',hl:[[],[1,2]]},
+ 6:{srv:'平',hl:[[1,2,3],[1]]},
+ 7:{srv:['平','平','平','安','喜'],hl:[[1],[1],[2],[3],[4]]},
+ 8:{srv:['平','平','喜',null],hl:[[1],[0],[2],[3]]},
+ 9:{srv:['平','平','樂','樂','樂'],hl:[[0,1],[2],[3],[0],[3]]},
+ 10:{hl:[[0],[0],[0]]}
+};
+S.forEach((s,i)=>{const m=META[i];if(!m||!s.beats)return;s.beats.forEach((b,k)=>{if(m.srv!==undefined)b.srv=(Array.isArray(m.srv)?m.srv[k]:m.srv)||null;if(m.hl)b.hl=m.hl[k]||[]})});
+let beat=0,touched=false;
+function drawSB(h){const g=$('#sbg');g.innerHTML=h||'';const t=g.querySelector('.sbt'),r=g.querySelector('.sbbg');if(t&&r){const b=t.getBBox();r.setAttribute('x',b.x-16);r.setAttribute('y',-96);r.setAttribute('width',b.width+32);r.setAttribute('height',42)}}
+// 說明文字區固定高度：用全部步驟裡最長的那句來算，每一步大小都一樣
+let capFixedW=0;
+function capHeight(){
+ const el=$('#cap');const w=el.clientWidth;if(!w||w===capFixedW)return fitFig();capFixedW=w;
+ const keep=el.dataset.raw||'';el.style.minHeight='';let h=0;
+ S.forEach(s=>(s.beats||[]).forEach(b=>{setCap(b.cap||'');h=Math.max(h,el.getBoundingClientRect().height)}));
+ el.style.minHeight=h+'px';setCap(keep);fitFig();
+}
+// 讓整張動畫圖卡（比分、球場、圖例、說明、控制鈕）剛好放進一個手機畫面
+function fitFig(){
+ const fw=$('.figwrap'),sv=$('#court');if(!fw||!fw.offsetHeight)return;
+ sv.style.maxHeight='';
+ const other=fw.getBoundingClientRect().height-sv.getBoundingClientRect().height;
+ sv.style.maxHeight=Math.max(260,innerHeight-other-16)+'px';
+}
+function stateAt(s,k){const pos={};for(const n in P0)pos[n]=[...P0[n]];let sb='';for(let i=0;i<=k;i++){Object.assign(pos,s.beats[i].pos||{});if(s.beats[i].sb!==undefined)sb=s.beats[i].sb}return {pos,sb}}
+function renderBdots(s){const d=$('#bdots');d.innerHTML=s.beats.map((b,k)=>`<button aria-label="第 ${k+1} 個畫面" title="第 ${k+1} 個畫面"></button>`).join('')}
+function setBeatUI(s,k){
+ beat=k;const b=s.beats[k];
+ [...$('#bdots').children].forEach((d,j)=>d.classList.toggle('on',j===k));
+ $('#marks').innerHTML='';ball.style.display='none';sh.style.display='none';
+ document.querySelectorAll('.hi').forEach(h=>h.classList.toggle('on',(b.hi||[]).includes(h.dataset.k)));
+ $('#lbl').style.display=b.lbl?'':'none';
+ drawSB(stateAt(s,k).sb);
+ setCap(b.cap||'');
+ for(const n in players)players[n].el.classList.toggle('srv',b.srv===n);
+}
+function showStatic(i,k){
+ run++;const s=S[i];if(!s.beats)return;setBeatUI(s,k);
+ const st=stateAt(s,k);for(const n in st.pos){players[n].p=[...st.pos[n]];place(n)}
+ const b=s.beats[k];if(b.ball){const l=b.ball[b.ball.length-1];setBall(l[0],l[1],0)}
+ placed=[];(b.mk||[]).forEach(mark);
+}
+// 一次只播放一個畫面，播完就停；使用者自己滑動或按箭頭看下一個畫面
+function setBeatNav(s){const n=s.beats.length;$('#bprev').disabled=beat===0;$('#bnext').disabled=beat===n-1;$('#bnext').classList.toggle('hint',!touched&&beat<n-1)}
+async function goBeat(i,k){
+ const s=S[i];if(!s.beats)return;
+ const my=++run;
+ {const st=k>0?stateAt(s,k-1).pos:P0;for(const n in st){players[n].p=[...st[n]];place(n)}}
+ const b=s.beats[k];setBeatUI(s,k);setBeatNav(s);
+ if(!await moveTo(b.pos,my))return;
+ if(b.ball&&!await flyBall(b.ball,my))return;
+ placed=[];(b.mk||[]).forEach(mark);
+}
+function play(i){const s=S[i];if(!s.beats)return;run++;capHeight();renderBdots(s);beat=0;goBeat(i,0)}
+function quiz(){
+ const done=new Set();let right=0;
+ const box=document.createElement('div');box.className='quiz';
+ box.innerHTML=QZ.map((q,i)=>`<div class="q" data-i="${i}"><h3>${i+1}. ${q.q}</h3><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><p class="why"></p></div>`).join('')+`<p class="score" id="qs" aria-live="polite"></p><button class="btn" id="qr">重新作答</button>`;
+ box.addEventListener('click',e=>{
+  const gb=e.target.closest('.goto');if(gb){show(+gb.dataset.go);scrollTop();return}
+  if(e.target.id==='qr'){$('#text').querySelector('.quiz').replaceWith(quiz());return}
+  const b=e.target.closest('.opt');if(!b)return;const q=b.closest('.q'),i=+q.dataset.i;if(done.has(i))return;done.add(i);
+  const j=+b.dataset.j,ok=j===QZ[i].a;if(ok)right++;
+  q.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.j===QZ[i].a)o.classList.add('right')});if(!ok)b.classList.add('wrong');
+  q.classList.add('answered');q.querySelector('.why').innerHTML=(ok?'<b style="color:var(--ok)">答對了！</b> ':'<b style="color:var(--no)">再想想：</b> ')+QZ[i].w+(ok?'':`<button class="goto" data-go="${QZ[i].go}" aria-label="回到第 ${QZ[i].go+1} 步複習" title="回到第 ${QZ[i].go+1} 步複習"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${QZ[i].go+1}</button>`);
+  $('#qs').textContent=done.size===QZ.length?`你答對了 ${right} / ${QZ.length} 題！${right===QZ.length?'可以上場了！按 › 看重點回顧。':'看不懂的地方，點上面的數字回去複習，或按 › 看重點回顧。'}`:`已作答 ${done.size} / ${QZ.length} 題`;
+ });
+ return box;
+}
+
+
+
+function lastLineChars(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);const r=document.createRange();let top=-1,n=0;for(let x=ns.length-1;x>=0;x--){const t=ns[x];for(let i=t.data.length-1;i>=0;i--){r.setStart(t,i);r.setEnd(t,i+1);const q=r.getBoundingClientRect();if(!q.height)continue;if(top<0)top=Math.round(q.top);if(Math.abs(Math.round(q.top)-top)>2)return n;n++}}return n}
+function lineCount(el){const t=el.firstChild;if(!t||t.nodeType!==3)return 1;const r=document.createRange();r.selectNodeContents(el);const tops=new Set([...r.getClientRects()].filter(q=>q.width).map(q=>Math.round(q.top)));return tops.size||1}
+function capHTML(t){return t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/[平安喜樂]/g,c=>`<span class="nm ${COL[c]==='#ff7a3d'?'ta':'tb'}">${c}</span>`)}
+function setCap(t){const el=$('#cap');el.dataset.raw=t;el.innerHTML=capHTML(t);fitCap()}
+function fitCap(){const el=$('#cap');el.style.textWrap='';if(!el.textContent)return;
+ // 避免最後一行只剩一兩個字（字的大小永遠不變）
+ if(lineCount(el)>1&&lastLineChars(el)<=2){el.style.textWrap='pretty';if(lastLineChars(el)<=2){const t=el.dataset.raw||el.textContent;el.innerHTML=capHTML(t.slice(0,-3)+'\u2060'+t.slice(-3).split('').join('\u2060'))}}
+}
+addEventListener('resize',()=>{if(S[cur].beats){capFixedW=0;capHeight()}});
+const GL={'截擊':'球還沒落地，就直接在空中把球打回去。','換發':'發球權換到對手那一隊。','回發球':'接發球的人，把對方的發球打回去的那一球。'};
+function wrapTerms(root){
+ for(const term in GL){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.g,button,h2,.kicker,table')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n;while(n=w.nextNode()){const i=n.data.indexOf(term);if(i<0)continue;const after=n.splitText(i);after.splitText(term.length);const b=document.createElement('button');b.type='button';b.className='g';b.dataset.term=term;b.textContent=term;after.replaceWith(b);break}
+ }
+}
+function showTip(b){const t=$('#gtip');t.textContent=GL[b.dataset.term];t.classList.add('on');const r=b.getBoundingClientRect();const w=t.offsetWidth;let x=r.left+scrollX+r.width/2-w/2;x=Math.max(12+scrollX,Math.min(x,scrollX+innerWidth-w-12));t.style.left=x+'px';t.style.top=(r.bottom+scrollY+8)+'px'}
+document.addEventListener('click',e=>{const b=e.target.closest('.g');if(b){showTip(b);e.stopPropagation()}else $('#gtip').classList.remove('on')});
+addEventListener('scroll',()=>$('#gtip').classList.remove('on'),{passive:true});
+const dots=$('#dots');
+const allDots=[...document.querySelectorAll('.dots')];
+allDots.forEach(d=>d.innerHTML=S.map((s,i)=>`<button aria-label="第 ${i+1} 步：${s.t}" title="${s.t}">${i+1}</button>`).join(''));
+function show(i){
+ cur=Math.max(0,Math.min(S.length-1,i));const s=S[cur];run++;
+ $('#stage').classList.toggle('nofig',!!s.nofig);
+ $('#text').innerHTML=`<span class="kicker">${s.k}</span><h2>${s.t}</h2>${s.body}`;
+ if(s.quiz)$('#text').appendChild(quiz());
+ wrapTerms($('#text'));if(typeof fillShareLinks==='function')fillShareLinks();$('#gtip').classList.remove('on');
+
+ drawSB('');
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===S.length-1;
+ $('#count').textContent=$('#count2').textContent=`${cur+1} / ${S.length}`;
+ $('#prev2').disabled=cur===0;$('#next2').disabled=cur===S.length-1;
+ allDots.forEach(D=>[...D.children].forEach((d,j)=>{d.classList.toggle('on',j===cur);d.classList.toggle('done',j<cur)}));
+ $('.foot').hidden=cur!==S.length-1;
+ beat=0;play(cur);
+}
+$('#prev').addEventListener('click',()=>{show(cur-1);scrollTop()});
+$('#next').addEventListener('click',()=>{show(cur+1);scrollTop()});
+function stepBeat(d){const s=S[cur];if(!s.beats)return;const k=beat+d;if(k<0||k>=s.beats.length)return;touched=true;goBeat(cur,k)}
+$('#bprev').addEventListener('click',()=>stepBeat(-1));
+$('#bnext').addEventListener('click',()=>stepBeat(1));
+$('#bdots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;touched=true;goBeat(cur,[...$('#bdots').children].indexOf(b))});
+$('#prev2').addEventListener('click',()=>{show(cur-1);scrollTop()});
+$('#next2').addEventListener('click',()=>{show(cur+1);scrollTop()});
+// 在動畫圖卡上左右滑動：切換這一步的畫面
+{let sx=0,sy=0;const st=$('.figwrap');st.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ st.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dy)<60)stepBeat(dx<0?1:-1)},{passive:true})}
+// 複製連結
+// 分享網址：放在 Claude 上時用 Claude 的連結；部署到自己的網站（例如 GitHub Pages）時，自動改用目前這個網頁的網址
+const ARTIFACT_URL='https://claude.ai/artifact/WLmAarBqjGaWvpAyJrSL4T';
+const onClaude=/claude|anthropic/i.test(location.hostname)||location.protocol==='file:'||location.protocol==='about:';
+const SHARE=onClaude?ARTIFACT_URL:location.href.split('#')[0];
+const SHARE_TITLE='匹克一下';const SHARE_TEXT='想揪朋友打匹克球？先傳這個給他，看完就能一起上場！';
+function fillShareLinks(){const u=encodeURIComponent(SHARE);const l=$('#text .sh.line'),f=$('#text .sh.fb');if(l)l.href='https://social-plugins.line.me/lineit/share?url='+u;if(f)f.href='https://www.facebook.com/sharer/sharer.php?u='+u}
+$('#text').addEventListener('click',async e=>{const sb=e.target.closest('#share');if(sb){try{const data={title:SHARE_TITLE,text:SHARE_TEXT,url:SHARE};if(!navigator.share||(navigator.canShare&&!navigator.canShare(data)))throw 0;await navigator.share(data)}catch(err){if(err&&err.name==='AbortError')return;const o=$('#shareopts');o.hidden=!o.hidden}return}
+ const c=e.target.closest('#copy');if(!c)return;
+ try{await navigator.clipboard.writeText(SHARE);c.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';c.title='已複製';c.setAttribute('aria-label','已複製')}
+ catch(err){const u=$('#copyurl');u.hidden=false;u.value=SHARE;u.focus();u.select()}});
+$('#text').addEventListener('click',e=>{if(e.target.id==='restart'){show(0);scrollTop()}});
+allDots.forEach(D=>D.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show([...D.children].indexOf(b));scrollTop()}}));
+function scrollTop(){const n=$('.nav');if(n.getBoundingClientRect().top<0)n.scrollIntoView({behavior:reduce?'auto':'smooth'})}
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+
+show(0);
+}
+</script>
+</body>
+</html>
