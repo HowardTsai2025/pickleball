@@ -75,9 +75,9 @@ main>.nav:not(.nav2){display:none}
 #toclist .on button{background:var(--bg)}
 #toclist .on button{box-shadow:inset 3px 0 0 var(--ball)}#toclist .on .n{color:var(--ink);opacity:1;font-weight:500}
 #toclist .done .n{color:var(--ink);opacity:.85}
-#stephead{padding:0 4px;margin:4px 0 12px}
+#stephead{padding:0 4px;margin:4px 0 0;display:flex;flex-direction:column}
 #stephead .kicker{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;background:var(--ball);color:#182644;border-radius:999px;padding:2px 12px;line-height:1.5}
-#stephead h2{font-size:clamp(20px,2.6vw,30px);line-height:1.35;margin:4px 0 0;font-weight:600;letter-spacing:.03em}
+#stephead h2{font-size:clamp(20px,2.6vw,30px);line-height:1.35;margin:auto 0;padding:12px 0;font-weight:600;letter-spacing:.03em}
 
 main{padding:18px max(5vw,16px) 40px}
 .nav{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-bottom:14px}
@@ -157,7 +157,7 @@ b,strong{font-weight:600;letter-spacing:.02em}
 @media(max-width:340px){.bar{flex-direction:column}}
 
 /* 逐格控制 */
-@media(max-width:760px){.figwrap{position:relative}}
+@media(max-width:760px){.figwrap{position:relative;top:0}}
 #bdots{display:flex;gap:5px;position:absolute;z-index:2}
 .fig .arw{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:90px;border:0;background:none;padding:0;color:var(--court);display:grid;place-items:center;cursor:pointer}
 .fig .arw svg{width:19px;height:34px}
