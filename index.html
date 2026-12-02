@@ -472,7 +472,8 @@ function placeCtl(){
  const r=sv.getBoundingClientRect(),b=fg.getBoundingClientRect(),F=fw.getBoundingClientRect();
  const w=Math.min(r.width,r.height*276/610),l=r.left-b.left+(r.width-w)/2,rr=l+w;
  $('#bprev').style.left=Math.max(0,l/2-20)+'px';$('#bnext').style.left=Math.min(b.width-40,rr+(b.width-rr)/2-20)+'px';
- const d=$('#bdots');d.style.top=(r.top-F.top+2)+'px';const m=F.right-(r.left+(r.width+w)/2);d.style.right=Math.max(6,(m-d.offsetWidth)/2)+'px';
+ // 小圓點放在圖卡外框的上方、靠右，不會壓到球場
+ const d=$('#bdots'),P=(d.offsetParent||fw).getBoundingClientRect();d.style.top=(F.top-P.top-d.offsetHeight-11)+'px';d.style.right=(P.right-F.right+12)+'px';
 }
 function fitFig(){
  const fw=$('.figwrap'),sv=$('#court');if(!fw||!fw.offsetHeight)return;
