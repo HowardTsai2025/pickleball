@@ -260,12 +260,12 @@ b,strong{font-weight:600;letter-spacing:.02em}
   <p class="foot">依 2026 年 USA Pickleball 官方規則書整理。「落地得分制」目前是官方允許的暫行選項，各地球友習慣不同，開打前先說好用哪一種算分方式。左右以「自己面向球網」來看：圖中 A隊 的右邊在畫面右側，B隊 面向下方，所以 B隊 的右邊在畫面左側。</p>
   <div class="nav2">
     <button class="btn icon" id="prev2" aria-label="上一步" title="上一步"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="tocbtn" data-toc aria-label="所有步驟" title="所有步驟"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="count" id="count2"></span></button>
+    <button class="tocbtn" data-toc aria-label="目錄" title="目錄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="count" id="count2"></span></button>
     <button class="btn primary icon" id="next2" aria-label="下一步" title="下一步"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 </main>
 <div id="gtip" role="tooltip"></div>
-<div id="toc" hidden><div class="tocbg" data-close></div><div class="tocpanel" role="dialog" aria-modal="true" aria-label="所有步驟"><div class="tochead"><b>所有步驟</b><button class="tocx" data-close aria-label="關閉" title="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><ol id="toclist"></ol></div></div>
+<div id="toc" hidden><div class="tocbg" data-close></div><div class="tocpanel" role="dialog" aria-modal="true" aria-label="目錄"><div class="tochead"><b>目錄</b><button class="tocx" data-close aria-label="關閉" title="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><ol id="toclist"></ol></div></div>
 <script>
 {
 const NS='http://www.w3.org/2000/svg';
@@ -567,7 +567,7 @@ allDots.forEach(d=>d.innerHTML=S.map((s,i)=>`<button aria-label="第 ${i+1} 步�
 function show(i){
  cur=Math.max(0,Math.min(S.length-1,i));const s=S[cur];run++;
  $('#stage').classList.toggle('nofig',!!s.nofig);
- $('#stephead').innerHTML=`<div class="row"><span class="kicker">${s.k}</span><button class="prog" data-toc aria-label="所有步驟" title="所有步驟"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M4 12h16M4 17h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>${cur+1} / ${S.length}</button></div><h2>${s.t}</h2>`;$('#text').innerHTML=s.body;
+ $('#stephead').innerHTML=`<div class="row"><span class="kicker">${s.k}</span><button class="prog" data-toc aria-label="目錄" title="目錄"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M4 12h16M4 17h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>${cur+1} / ${S.length}</button></div><h2>${s.t}</h2>`;$('#text').innerHTML=s.body;
  if(s.quiz)$('#text').appendChild(quiz());
  wrapTerms($('#text'));noOrphans($('#text'));if(typeof fillShareLinks==='function')fillShareLinks();$('#gtip').classList.remove('on');
 
