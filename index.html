@@ -516,10 +516,20 @@ function fitCap(){const el=$('#cap');el.style.textWrap='';if(!el.textContent)ret
  // 避免最後一行只剩一兩個字（字的大小永遠不變）
  if(lineCount(el)>1&&lastLineChars(el)<=2){el.style.textWrap='pretty';if(lastLineChars(el)<=2){const t=el.dataset.raw||el.textContent;el.innerHTML=capHTML(t.slice(0,-3)+'\u2060'+t.slice(-3).split('').join('\u2060'))}}
 }
-addEventListener('resize',()=>{if(innerWidth===stableW&&!ZM)return;applyZoom();stableW=0;if(S[cur].beats){capFixedW=0;capHeight()}});
+addEventListener('resize',()=>{if(innerWidth===stableW&&!ZM)return;applyZoom();stableW=0;noOrphans($('#text'));if(S[cur].beats){capFixedW=0;capHeight()}});
 // 關閉放大：雙擊不放大、兩指也不放大（iPhone Safari）
 ['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 const GL={'截擊':'球還沒落地，就直接在空中把球打回去。','換發':'發球權換到對手那一隊。','回發球':'接發球的人，把對方的發球打回去的那一球。'};
+// 避免任何一段文字的最後一行只剩一兩個字：把最後 3 個字黏在一起換行
+function noOrphans(root){
+ root.querySelectorAll('td,th,li,p,.tip,.why,label').forEach(el=>{
+  if(!el.offsetParent||lineCount(el)<2||lastLineChars(el)>2)return;
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t=null;while(w.nextNode()){if(w.currentNode.data.trim())t=w.currentNode}
+  if(!t)return;const d=t.data.replace(/\s+$/,''),tail=t.data.slice(d.length);if(d.slice(-3).includes('\u2060')||t.data.startsWith('\u2060'))return;
+  if(d.length<3){const pv=t.previousSibling;if(!pv)return;t.data='\u2060'+t.data;if(pv.nodeType===1){pv.style.whiteSpace='nowrap';const pp=pv.previousSibling;if(pp&&pp.nodeType===3)pp.data=pp.data+'\u2060'}return}
+  t.data=d.slice(0,-3)+'\u2060'+d.slice(-3).split('').join('\u2060')+tail;
+ });
+}
 function wrapTerms(root){
  for(const term in GL){
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.g,button,h2,.kicker,table')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
@@ -537,7 +547,7 @@ function show(i){
  $('#stage').classList.toggle('nofig',!!s.nofig);
  $('#text').innerHTML=`<span class="kicker">${s.k}</span><h2>${s.t}</h2>${s.body}`;
  if(s.quiz)$('#text').appendChild(quiz());
- wrapTerms($('#text'));if(typeof fillShareLinks==='function')fillShareLinks();$('#gtip').classList.remove('on');
+ wrapTerms($('#text'));noOrphans($('#text'));if(typeof fillShareLinks==='function')fillShareLinks();$('#gtip').classList.remove('on');
 
  drawSB('');
  $('#prev').disabled=cur===0;$('#next').disabled=cur===S.length-1;
