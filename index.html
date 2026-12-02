@@ -28,7 +28,11 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap">
-<style>html,body{touch-action:pan-x pan-y}button,a,input{touch-action:manipulation}
+<style>
+/* 溫和吸附：滑動停下時，自動對齊到 標題／步驟編號＋動畫／說明文字 三塊（只在手機版） */
+@media(max-width:760px){html{scroll-snap-type:y proximity}header{scroll-snap-align:start}.nav{scroll-snap-align:start;scroll-margin-top:16px}#text{scroll-snap-align:start;scroll-margin-top:16px}}
+.nav{scroll-margin-top:16px}
+html,body{touch-action:pan-x pan-y}button,a,input{touch-action:manipulation}
 /*
 VOICE: 親切的運動教練，在場邊用白板一步一步講給新朋友聽
 IDEA: 教練的戰術板——從上往下看的藍色球場，圓點是球員，球真的會飛、會彈地
@@ -427,7 +431,9 @@ function fitFig(){
  const fw=$('.figwrap'),sv=$('#court');if(!fw||!fw.offsetHeight)return;
  sv.style.maxHeight='';
  const other=fw.getBoundingClientRect().height-sv.getBoundingClientRect().height;
- sv.style.maxHeight=Math.max(260,viewH()-other-16)+'px';
+ // 手機版：步驟編號＋動畫圖卡要一起放進一個畫面（上方留 16px）
+ const nv=innerWidth<=760?$('.nav').getBoundingClientRect().height+14+16:0;
+ sv.style.maxHeight=Math.max(240,viewH()-other-nv-12)+'px';
 }
 function stateAt(s,k){const pos={};for(const n in P0)pos[n]=[...P0[n]];let sb='';for(let i=0;i<=k;i++){Object.assign(pos,s.beats[i].pos||{});if(s.beats[i].sb!==undefined)sb=s.beats[i].sb}return {pos,sb}}
 function renderBdots(s){const d=$('#bdots');d.innerHTML=s.beats.map((b,k)=>`<button aria-label="第 ${k+1} 個畫面" title="第 ${k+1} 個畫面"></button>`).join('')}
@@ -540,7 +546,7 @@ $('#text').addEventListener('click',async e=>{const sb=e.target.closest('#share'
  catch(err){const u=$('#copyurl');u.hidden=false;u.value=SHARE;u.focus();u.select()}});
 $('#text').addEventListener('click',e=>{if(e.target.id==='restart'){show(0);scrollTop()}});
 allDots.forEach(D=>D.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show([...D.children].indexOf(b));scrollTop()}}));
-function scrollTop(){const n=$('.nav');if(n.getBoundingClientRect().top<0)n.scrollIntoView({behavior:reduce?'auto':'smooth'})}
+function scrollTop(){const n=$('.nav');if(n.getBoundingClientRect().top<15)n.scrollIntoView({behavior:reduce?'auto':'smooth'})}
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 
 show(0);
