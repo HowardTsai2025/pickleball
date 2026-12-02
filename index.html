@@ -62,7 +62,7 @@ main>.nav:not(.nav2){display:none}
 #toc .tocbg{position:absolute;inset:0;background:#18264466;backdrop-filter:blur(2px)}
 #toc .tocpanel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:82vh;max-height:82svh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:6px 0 calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px #18264433}
 @media(min-width:761px){#toc .tocpanel{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:20px;width:min(520px,92vw)}}
-#toc .tochead{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 8px;position:sticky;top:-6px;background:var(--card)}
+#toc .tochead{display:flex;align-items:center;justify-content:flex-end;padding:10px 18px 8px;position:sticky;top:-6px;background:var(--card)}
 #toc .tochead b{font-size:17px;font-weight:600}
 #toc .tocx{width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--soft);display:grid;place-items:center;cursor:pointer}
 #toc .tocx svg{width:20px;height:20px}
@@ -265,7 +265,7 @@ b,strong{font-weight:600;letter-spacing:.02em}
   </div>
 </main>
 <div id="gtip" role="tooltip"></div>
-<div id="toc" hidden><div class="tocbg" data-close></div><div class="tocpanel" role="dialog" aria-modal="true" aria-label="目錄"><div class="tochead"><b>目錄</b><button class="tocx" data-close aria-label="關閉" title="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><ol id="toclist"></ol></div></div>
+<div id="toc" hidden><div class="tocbg" data-close></div><div class="tocpanel" role="dialog" aria-modal="true" aria-label="目錄"><div class="tochead"><button class="tocx" data-close aria-label="關閉" title="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><ol id="toclist"></ol></div></div>
 <script>
 {
 const NS='http://www.w3.org/2000/svg';
