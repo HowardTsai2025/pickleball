@@ -534,12 +534,8 @@ addEventListener('resize',()=>{if(innerWidth===stableW)return;reflowText();if(S[
 // 關閉放大：雙擊不放大、兩指也不放大（iPhone Safari）
 ['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 const GL={'截擊':'球還沒落地，就直接在空中把球打回去。','換發':'發球權換到對手那一隊。','回發球':'接發球的人，把對方的發球打回去的那一球。'};
-// ── 中文斷行規則（全站統一）──────────────────────────────
-// 1. 每一行都要盡量排滿，不可以提早斷行、右邊留一大塊空白。
-// 2. 最後一行不可以只剩 1～2 個字（標點符號不算字）。
-// 做法：優先「自然分段」——在最後一個逗號、頓號、冒號、分號後面換行，讓最後一小句完整移到下一行；
-//       附近沒有逗號時，才只把最後 3 個字黏在一起移下去。絕不把一整段粗體或一整個詞組鎖成不能斷行。改完會自己檢查，若反而讓前一行
-//       提早斷行，就自動還原。字型載入完成、螢幕寬度改變時都會重新檢查。
+// ── 中文斷行（全站統一）：Howard 決定完全交給瀏覽器自然換行，螢幕多寬就怎麼排，不做任何調整。
+// 下面的工具函式只保留給「清除舊的隱形符號」使用。
 const WJ='⁠',PUNC=/[\s⁠\p{P}\p{S}]/u;
 function txtNodes(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode())a.push(w.currentNode);return a}
 // 量出每一行：頂端位置、最右邊的字到哪裡、這一行有幾個「字」（不含空白與標點）
@@ -576,16 +572,8 @@ function gluePhrase(el){
  for(let k=map.length-1;k>cut;k--){const[t,i]=map[k];t.data=t.data.slice(0,i)+WJ+(t.data[i]===' '?' ':t.data[i])+t.data.slice(i+1)}
  return true;
 }
-function fixOrphan(el){
- if(!el||!el.offsetParent)return;clearGlue(el);el.style.textWrap='pretty';
- let L=measureLines(el);const last=L[L.length-1];if(L.length<2||last.n>2||last.br)return;
- // 1. 先試「自然分段」：在逗號處斷行（最後一小句 3～10 個字）
- if(gluePhrase(el)){L=measureLines(el);const R=contentRight(el);
-  if(L[L.length-1].n>2&&!L.slice(0,-1).some((l,k)=>!L[k+1].br&&R-l.right>l.fs*(/[，、：；]/.test(l.last)?12:8)))return;clearGlue(el)}
- // 2. 附近沒有逗號：只把最後 3～4 個字一起移下去
- for(const n of [3,4]){if(!glueTail(el,n))break;L=measureLines(el);
-  if(!hasEarlyBreak(el,L)&&L[L.length-1].n>2)return;clearGlue(el)}
-}
+// 依照 Howard 的決定：完全交給瀏覽器自然換行，不做任何調整（只清掉以前留下的隱形符號）
+function fixOrphan(el){if(!el)return;clearGlue(el);el.style.textWrap=''}
 function noOrphans(root){root.querySelectorAll('p,li,td,th,.tip,.why,label,.opt').forEach(el=>{if(!el.querySelector('p,li,div:not(.why)'))fixOrphan(el)})}
 function reflowText(){noOrphans($('#text'));fitCap();const sh=$('#stephead h2');if(sh)fixOrphan(sh)}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{reflowText();capFixedW=0;if(S[cur].beats)capHeight()});
