@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap">
 <style>
-.nav{scroll-margin-top:16px}
+#stephead{scroll-margin-top:12px}
 html,body{touch-action:pan-x pan-y}button,a,input{touch-action:manipulation}
 /*
 VOICE: 親切的運動教練，在場邊用白板一步一步講給新朋友聽
@@ -39,17 +39,18 @@ COLOUR and TYPE: 球場藍＋場外綠，螢光黃綠的球當重點色；Noto S
 LAYOUT: 寬螢幕左球場右說明；手機上由上到下：標題、球場、說明、按鈕
 */
 :root{color-scheme:light dark;
---bg:light-dark(#f3f6f1,#0d1820);--ink:light-dark(#14212b,#e8eef2);--soft:light-dark(#4d5d68,#a9b8c2);
---card:light-dark(#ffffff,#16242e);--line:light-dark(#dbe3e6,#2a3b47);
---court:#1f5ea8;--kitchen:#2f77c4;--grass:#2e7a52;--ball:#dff53c;--a:#ff7a3d;--b:#8a6cff;--ok:#1fae6a;--no:#e5484d}
+--bg:light-dark(#f5f0ea,#121825);--ink:light-dark(#182644,#eceff5);--soft:light-dark(#6b7385,#a8b0c0);
+--card:light-dark(#fffdf9,#1a2232);--line:light-dark(#e6ded2,#2c3647);
+--court:light-dark(#182644,#c9d3ea);--kitchen:#4a6e9e;--grass:#6a8d74;--onacc:light-dark(#fff,#121825);--ball:#dddf79;--a:#ff7a3d;--b:#8a6cff;--ok:#1fae6a;--no:#e5484d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-header{background:var(--court);color:#fff;padding:clamp(20px,3.5vw,40px) max(5vw,16px) clamp(18px,3vw,30px);position:relative;overflow:hidden}
-header h1{margin:0;font-size:clamp(35px,6.25vw,57px);line-height:1.2;font-weight:700;letter-spacing:.05em}
-header p{margin:8px 0 0;opacity:.92}
-header h1 .t1{display:block;white-space:nowrap}
-header .dot{position:absolute;right:max(5vw,16px);top:50%;width:clamp(54px,9vw,96px);aspect-ratio:1;transform:translateY(-50%);filter:drop-shadow(0 10px 14px #0005)}
+header{display:flex;align-items:center;gap:10px;padding:clamp(14px,2.4vw,24px) max(5vw,16px) 4px}
+header .logo{width:clamp(34px,4vw,44px);height:auto;aspect-ratio:1;border-radius:22%;display:block;box-shadow:0 1px 3px #18264422}
+header h1{margin:0;font-size:clamp(20px,2.4vw,26px);line-height:1.2;font-weight:600;letter-spacing:.08em;color:var(--ink)}
+#stephead{padding:0 4px;margin:4px 0 12px}
+#stephead .kicker{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;background:var(--ball);color:#182644;border-radius:999px;padding:2px 12px;line-height:1.5}
+#stephead h2{font-size:clamp(20px,2.6vw,30px);line-height:1.35;margin:4px 0 0;font-weight:600;letter-spacing:.03em}
 
 main{padding:18px max(5vw,16px) 40px}
 .nav{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-bottom:14px}
@@ -59,7 +60,7 @@ main{padding:18px max(5vw,16px) 40px}
 .nav2{margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line)}
 @media(max-width:760px){.nav{grid-template-columns:minmax(0,1fr)}}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--court);background:var(--card);color:var(--ink);cursor:pointer}
-.btn.primary{background:var(--court);color:#fff}
+.btn.primary{background:var(--court);color:var(--onacc)}
 .btn.icon{width:36px;height:36px;min-height:36px;padding:0;display:grid;place-items:center;border-radius:50%;border-width:1.5px}
 .btn.icon svg{width:18px;height:18px}
 .btn:disabled{opacity:.35;cursor:default}
@@ -68,7 +69,7 @@ main{padding:18px max(5vw,16px) 40px}
 .dots{display:grid;grid-template-columns:repeat(7,32px);gap:8px;justify-content:center}
 
 .dots button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 12px/1 inherit;cursor:pointer;padding:0}
-.dots button.on{background:var(--ball);border-color:#9fb10f;color:#1b2a00}
+.dots button.on{background:var(--ball);border-color:#a9ab45;color:#182644}
 .dots button.done{border-color:var(--court);color:var(--court)}
 .stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
 .stage.nofig{grid-template-columns:minmax(0,1fr)}
@@ -77,10 +78,10 @@ main{padding:18px max(5vw,16px) 40px}
 .figwrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;position:sticky;top:10px}
 @media(max-width:760px){.figwrap{position:static}}
 #sb{display:flex;gap:8px;align-items:stretch;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
-.call{font-weight:900;font-size:clamp(26px,4vw,36px);letter-spacing:.04em;background:#14212b;color:#fff;border-radius:12px;padding:4px 18px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.call{font-weight:900;font-size:clamp(26px,4vw,36px);letter-spacing:.04em;background:#182644;color:#fff;border-radius:12px;padding:4px 18px;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .call small{font-size:15px;color:#cfe0ea;letter-spacing:0;font-weight:500}
 .nums{display:flex;gap:6px}
-.nums div{background:#14212b;color:#fff;border-radius:10px;padding:4px 10px;text-align:center;font-weight:900;font-size:30px;line-height:1.1}
+.nums div{background:#182644;color:#fff;border-radius:10px;padding:4px 10px;text-align:center;font-weight:900;font-size:30px;line-height:1.1}
 .nums span{display:block;font-size:13px;font-weight:500;color:#cfe0ea;line-height:1.3;max-width:7em}
 .pill{border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.45;flex:1 1 180px;border:2px solid}
 .pill b{display:block;font-size:15px}
@@ -94,7 +95,7 @@ main{padding:18px max(5vw,16px) 40px}
 .btn.replay{width:34px;height:34px;min-height:34px;padding:0;display:grid;place-items:center;border-radius:50%;border-width:1.5px;color:var(--court);transition:background .15s}
 .btn.replay:hover{background:light-dark(#eaf1fa,#1d3346)}
 .text h2{font-size:clamp(24px,3.2vw,32px);line-height:1.3;margin:4px 0 12px;font-weight:700;letter-spacing:.04em}
-.text .kicker{display:inline-block;font-size:17px;font-weight:600;letter-spacing:.03em;background:var(--ball);color:#1b2a00;border-radius:999px;padding:4px 14px;line-height:1.4}
+.text .kicker{display:inline-block;font-size:17px;font-weight:600;letter-spacing:.03em;background:var(--ball);color:#182644;border-radius:999px;padding:4px 14px;line-height:1.4}
 .text ul{padding-left:1.2em;margin:0 0 14px}.text li{margin:6px 0}
 .text p{margin:0 0 12px}
 .tip{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ball);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:17px}
@@ -148,12 +149,12 @@ b,strong{font-weight:600;letter-spacing:.02em}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ring{display:none;transform-box:fill-box;transform-origin:center}
 .srv .ring{display:block;animation:spin 6s linear infinite}
-.legend .rg{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px dashed #b9cc12;vertical-align:-2px;margin-right:5px}
+.legend .rg{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px dashed #c6c862;vertical-align:-2px;margin-right:5px}
 /* 回到步驟 */
 .goto{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font:inherit;font-weight:600;font-size:15px;min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--court);background:var(--card);color:var(--court);cursor:pointer;vertical-align:middle}
 /* 名詞提示 */
 .g{border:0;background:none;font:inherit;color:inherit;padding:0;cursor:help;border-bottom:2px dotted var(--court)}
-#gtip{position:absolute;z-index:30;max-width:min(280px,calc(100vw - 24px));background:#14212b;color:#fff;font-size:15px;line-height:1.5;padding:8px 12px;border-radius:10px;box-shadow:0 8px 20px #0004;display:none}
+#gtip{position:absolute;z-index:30;max-width:min(280px,calc(100vw - 24px));background:#182644;color:#fff;font-size:15px;line-height:1.5;padding:8px 12px;border-radius:10px;box-shadow:0 8px 20px #0004;display:none}
 #gtip.on{display:block}
 /* 結尾按鈕列 */
 .endrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -162,7 +163,7 @@ b,strong{font-weight:600;letter-spacing:.02em}
 .sh{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700;text-decoration:none;font-size:12px;letter-spacing:.02em}
 .sh.line{background:#06c755}.sh.fb{background:#1877f2;font-size:22px;font-family:Arial,sans-serif}
 /* 手機標題縮小 */
-@media(max-width:600px){header{padding:14px 16px 12px}header h1{font-size:clamp(22px,calc((100vw - 32px) / 9.5),37px);line-height:1.25}header p{font-size:14px;margin-top:4px}}
+
 @media(prefers-reduced-motion:reduce){#bnext.hint{animation:none}.srv .ring{animation:none}}
 @media(min-width:761px) and (max-width:1100px){.legend{gap:4px 10px;font-size:13.5px}}
 @media(max-width:480px){.legend{gap:4px 10px;font-size:13.5px}.legend i,.legend .rg{width:12px;height:12px;margin-right:4px}}
@@ -171,10 +172,11 @@ b,strong{font-weight:600;letter-spacing:.02em}
 </head>
 <body>
 <header>
-  <h1><span class="t1">匹克一下</span></h1>
-  
+  <img class="logo" src="icon-192.png" alt="" width="44" height="44">
+  <h1>匹克一下</h1>
 </header>
 <main>
+  <div id="stephead" aria-live="polite"></div>
   <div class="nav">
    <div class="bar">
     <div class="dots" id="dots" aria-label="跳到第幾步"></div>
@@ -190,9 +192,9 @@ b,strong{font-weight:600;letter-spacing:.02em}
       
       <div class="fig">
         <svg id="court" viewBox="-38 -114 276 610" role="img" aria-label="從上方看的匹克球場動畫">
-          <defs><pattern id="holes" patternContentUnits="objectBoundingBox" width="1" height="1"><rect width="1" height="1" fill="#dff53c"/><circle cx="0.5" cy="0.5" r=".09" fill="#7d8a10"/><circle cx="0.5" cy="0.2" r=".09" fill="#7d8a10"/><circle cx="0.5" cy="0.8" r=".09" fill="#7d8a10"/><circle cx="0.2" cy="0.5" r=".09" fill="#7d8a10"/><circle cx="0.8" cy="0.5" r=".09" fill="#7d8a10"/><circle cx="0.29" cy="0.29" r=".09" fill="#7d8a10"/><circle cx="0.71" cy="0.29" r=".09" fill="#7d8a10"/><circle cx="0.29" cy="0.71" r=".09" fill="#7d8a10"/><circle cx="0.71" cy="0.71" r=".09" fill="#7d8a10"/></pattern></defs><rect x="-40" y="-122" width="280" height="620" fill="#2e7a52"/><g id="sbg" aria-live="polite"></g>
-          <rect x="0" y="0" width="200" height="440" fill="#1f5ea8"/>
-          <rect x="0" y="150" width="200" height="140" fill="#2f77c4"/>
+          <defs><pattern id="holes" patternContentUnits="objectBoundingBox" width="1" height="1"><rect width="1" height="1" fill="#dddf79"/><circle cx="0.5" cy="0.5" r=".09" fill="#8c8f2e"/><circle cx="0.5" cy="0.2" r=".09" fill="#8c8f2e"/><circle cx="0.5" cy="0.8" r=".09" fill="#8c8f2e"/><circle cx="0.2" cy="0.5" r=".09" fill="#8c8f2e"/><circle cx="0.8" cy="0.5" r=".09" fill="#8c8f2e"/><circle cx="0.29" cy="0.29" r=".09" fill="#8c8f2e"/><circle cx="0.71" cy="0.29" r=".09" fill="#8c8f2e"/><circle cx="0.29" cy="0.71" r=".09" fill="#8c8f2e"/><circle cx="0.71" cy="0.71" r=".09" fill="#8c8f2e"/></pattern></defs><rect x="-40" y="-122" width="280" height="620" fill="#6a8d74"/><g id="sbg" aria-live="polite"></g>
+          <rect x="0" y="0" width="200" height="440" fill="#2f4d7a"/>
+          <rect x="0" y="150" width="200" height="140" fill="#4a6e9e"/>
           <rect class="hi" data-k="kitT" x="0" y="150" width="200" height="70"/>
           <rect class="hi" data-k="kitB" x="0" y="220" width="200" height="70"/>
           <rect class="hi" data-k="boxTL" x="0" y="0" width="100" height="150"/>
@@ -204,9 +206,9 @@ b,strong{font-weight:600;letter-spacing:.02em}
             <line x1="0" y1="150" x2="200" y2="150"/><line x1="0" y1="290" x2="200" y2="290"/>
             <line x1="100" y1="0" x2="100" y2="150"/><line x1="100" y1="290" x2="100" y2="440"/>
           </g>
-          <line x1="-10" y1="220" x2="210" y2="220" stroke="#0b1620" stroke-width="5"/>
+          <line x1="-10" y1="220" x2="210" y2="220" stroke="#182644" stroke-width="5"/>
           <line x1="-10" y1="220" x2="210" y2="220" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3"/>
-          <circle cx="-10" cy="220" r="4" fill="#0b1620"/><circle cx="210" cy="220" r="4" fill="#0b1620"/>
+          <circle cx="-10" cy="220" r="4" fill="#182644"/><circle cx="210" cy="220" r="4" fill="#182644"/>
           <g id="lbl" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" style="display:none">
             <text x="100" y="190">廚房（非截擊區）</text><text x="100" y="260">廚房（非截擊區）</text>
             <text x="50" y="80">發球區</text><text x="150" y="80">發球區</text>
@@ -217,7 +219,7 @@ b,strong{font-weight:600;letter-spacing:.02em}
           <g id="players"></g>
           <g id="marks"></g>
           <ellipse id="shadow" rx="5" ry="2.5" fill="#0006" style="display:none"/>
-          <circle id="ball" r="7" fill="url(#holes)" stroke="#7d8a10" stroke-width="1" style="display:none"/>
+          <circle id="ball" r="7" fill="url(#holes)" stroke="#8c8f2e" stroke-width="1" style="display:none"/>
         </svg>
         <button class="arw" id="bprev" aria-label="上一個畫面" title="上一個畫面"><svg viewBox="0 0 26 46" aria-hidden="true"><path d="M20 4L5 23l15 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="arw" id="bnext" aria-label="下一個畫面" title="下一個畫面"><svg viewBox="0 0 26 46" aria-hidden="true"><path d="M6 4l15 19L6 42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
@@ -248,7 +250,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P0={平:[150,425],安:[50,425],喜:[50,15],樂:[150,15]};
 const COL={平:'#ff7a3d',安:'#ff7a3d',喜:'#8a6cff',樂:'#8a6cff'};
 const TC={A:'#ff9a66',B:'#b6a1ff'};
-const callBox=(c,n,t)=>{let i=0;const h=c.split(/(\s*[-:]\s*)/).map(p=>{if(/^\s*[-:]\s*$/.test(p))return `<tspan fill="#8aa0ad" dx="3" dy="0">${p.trim()}</tspan><tspan dx="3"></tspan>`;const tm=i===0?t:i===1?(t==='A'?'B':t==='B'?'A':null):null;i++;return `<tspan fill="${tm?TC[tm]:'#fff'}">${p}</tspan>`}).join('');return `<rect class="sbbg" rx="10" fill="#14212b"/><text class="sbt" x="100" y="-66" text-anchor="middle" font-size="28" font-weight="800" letter-spacing="1">${h}${n?`<tspan dx="10" font-size="15" font-weight="600" fill="#dff53c" dy="-3">${n}</tspan>`:''}</text>`};
+const callBox=(c,n,t)=>{let i=0;const h=c.split(/(\s*[-:]\s*)/).map(p=>{if(/^\s*[-:]\s*$/.test(p))return `<tspan fill="#8aa0ad" dx="3" dy="0">${p.trim()}</tspan><tspan dx="3"></tspan>`;const tm=i===0?t:i===1?(t==='A'?'B':t==='B'?'A':null):null;i++;return `<tspan fill="${tm?TC[tm]:'#fff'}">${p}</tspan>`}).join('');return `<rect class="sbbg" rx="10" fill="#182644"/><text class="sbt" x="100" y="-66" text-anchor="middle" font-size="28" font-weight="800" letter-spacing="1">${h}${n?`<tspan dx="10" font-size="15" font-weight="600" fill="#dddf79" dy="-3">${n}</tspan>`:''}</text>`};
 
 const S=[
 {k:'基本規則 1',t:'場地長什麼樣？',beats:[
@@ -294,7 +296,7 @@ const S=[
  {pos:{平:[50,425],安:[150,465],喜:[50,15],樂:[150,140]},sb:callBox('5-2-2','','A'),ball:[[150,455],[55,62,1],[50,24],[150,330,1],[150,418],[132,222]],mk:[{x:132,y:222,k:'no',t:'A隊掛網'}],cap:'換隊友安發，安站在哪邊就從哪邊發，喊「5-2-2」。這球又輸了……',hold:2000},
  {pos:{平:[50,300],安:[150,425],喜:[50,-25],樂:[150,15]},sb:callBox('2-5-1','','B'),ball:[[50,-15],[150,382,1],[150,418]],cap:'兩人都輸了 → 換發。B隊右邊的喜是第 1 位發球員，喊「2-5-1」。',hold:2600}],
  body:`<p>發球得分制的雙打，<b>每隊兩個人都可以發球</b>：</p><ul><li>發球員贏了 → 得 1 分，跟隊友<b>左右交換</b>，同一個人繼續發。</li><li>發球員輸了 → 不得分、不交換位置，換<b>隊友</b>發（第 3 個數字變成 2）。</li><li>隊友也輸了 → <b>換發</b>，換對方發球。</li><li>換發後，由那隊<b>站在右邊</b>的人先發，他就是「第 1 位」。</li></ul><div class="tip">注意：「第 1、第 2 位」每輪重新算，不是固定某個人。誰在換發時站右邊，誰就是第 1 位。</div><div class="tip warn">接球的那隊贏了球，<b>不得分，也不換位置</b>。</div>`},
-{k:'發球得分制 3',t:'開局為什麼喊「0-0-2」？站左還是站右？',beats:[
+{k:'發球得分制 3',t:'開局為什麼喊「0-0-2」？',beats:[
  {pos:{平:[150,465],安:[50,425],喜:[50,15],樂:[150,140]},sb:callBox('0-0-2','開局','A'),mk:[{x:150,y:465,k:'say',t:'0-0-2！'}],cap:'比賽第一球，平從右邊發，喊「0-0-2」。',hold:2000},
  {ball:[[150,455],[55,62,1],[50,24],[40,402,1],[30,470]],mk:[{x:40,y:402,k:'no',t:'A隊輸'}],cap:'平輸了這一球。因為開局只給一位發球員，所以直接換發，安不用發。',hold:2000},
  {pos:{平:[150,425],安:[50,300],喜:[50,-25],樂:[150,15]},sb:callBox('0-0-1','','B'),ball:[[50,-15],[150,382,1],[150,418]],cap:'B隊拿到發球權，喊「0-0-1」。從這裡開始，兩隊每輪都有兩位發球員。',hold:2200},
@@ -345,7 +347,7 @@ const players={};
 const g=$('#players');
 for(const n of Object.keys(P0)){
  const e=document.createElementNS(NS,'g');
- e.innerHTML=`<circle class="ring" r="23" fill="none" stroke="#dff53c" stroke-width="3" stroke-dasharray="7 5"/><circle r="17" fill="${COL[n]}" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">${n}</text>`;
+ e.innerHTML=`<circle class="ring" r="23" fill="none" stroke="#dddf79" stroke-width="3" stroke-dasharray="7 5"/><circle r="17" fill="${COL[n]}" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">${n}</text>`;
  g.appendChild(e);players[n]={el:e,p:[...P0[n]]};
 }
 const place=n=>{const p=players[n].p;players[n].el.setAttribute('transform',`translate(${p[0]},${p[1]})`)};
@@ -378,7 +380,7 @@ function boxClash(b){
  return c}
 function mark(m){
  const e=document.createElementNS(NS,'g');
- const col=m.k==='ok'?'#1fae6a':m.k==='no'?'#e5484d':m.k==='num'?'#dff53c':'#ffffff';
+ const col=m.k==='ok'?'#1fae6a':m.k==='no'?'#e5484d':m.k==='num'?'#dddf79':'#ffffff';
  const sym=m.k==='ok'?'✓':m.k==='no'?'✕':m.k==='num'?m.t:'';
  let h='',x=m.x,y=m.y;
  if(m.k!=='say'){
@@ -386,7 +388,7 @@ function mark(m){
   const opts=[[0,0],[0,-32],[0,32],[32,0],[-32,0],[26,-26],[-26,-26],[26,26],[-26,26]];
   let best=null;for(const [dx,dy] of opts){const b={x:x+dx-13,y:y+dy-13,w:26,h:26};const c=boxClash(b);if(!best||c<best.c)best={c,x:x+dx,y:y+dy};if(c===0)break}
   x=best.x;y=best.y;placed.push({x:x-13,y:y-13,w:26,h:26});
-  h+=`<circle cx="${x}" cy="${y}" r="12" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="700" fill="${m.k==='num'?'#1b2a00':'#fff'}">${sym}</text>`;
+  h+=`<circle cx="${x}" cy="${y}" r="12" fill="${col}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="700" fill="${m.k==='num'?'#182644':'#fff'}">${sym}</text>`;
  }
  if(m.k!=='num'){
   const w=m.t.length*15+18,H=28;
@@ -395,7 +397,7 @@ function mark(m){
    :[[x+16,y-14],[x-16-w,y-14],[x-w/2,y-46],[x-w/2,y+18],[x-w/2,y-80],[x-w/2,y+52]];
   let best=null;for(const [bx,by] of c){const b={x:bx,y:by,w,h:H};const k=boxClash(b);if(!best||k<best.k)best={k,b};if(k===0)break}
   const b=best.b;placed.push(b);
-  h+=`<rect x="${b.x}" y="${b.y}" width="${w}" height="${H}" rx="14" fill="${m.k==='say'?'#fff':'#0b1620'}" opacity=".95"/><text x="${b.x+w/2}" y="${b.y+19}" text-anchor="middle" font-size="15" font-weight="600" fill="${m.k==='say'?'#14212b':'#fff'}">${m.t}</text>`;
+  h+=`<rect x="${b.x}" y="${b.y}" width="${w}" height="${H}" rx="14" fill="${m.k==='say'?'#fff':'#182644'}" opacity=".95"/><text x="${b.x+w/2}" y="${b.y+19}" text-anchor="middle" font-size="15" font-weight="600" fill="${m.k==='say'?'#182644':'#fff'}">${m.t}</text>`;
  }
  e.innerHTML=h;$('#marks').appendChild(e);
 }
@@ -421,7 +423,11 @@ function capHeight(){
  const el=$('#cap');const w=el.clientWidth;if(!w||w===capFixedW)return fitFig();capFixedW=w;
  const keep=el.dataset.raw||'';el.style.minHeight='';let h=0;
  S.forEach(s=>(s.beats||[]).forEach(b=>{setCap(b.cap||'');h=Math.max(h,el.getBoundingClientRect().height)}));
- el.style.minHeight=h+'px';setCap(keep);fitFig();
+ el.style.minHeight=h+'px';setCap(keep);
+ // 步驟標題區也固定高度（用最長的標題來算）
+ const sh=$('#stephead'),kh=sh.innerHTML;sh.style.minHeight='';let m=0;
+ S.forEach(t=>{sh.innerHTML=`<span class="kicker">${t.k}</span><h2>${t.t}</h2>`;m=Math.max(m,sh.getBoundingClientRect().height)});
+ sh.innerHTML=kh;sh.style.minHeight=m+'px';fitFig();
 }
 // 讓整張動畫圖卡（比分、球場、圖例、說明、控制鈕）剛好放進一個手機畫面
 // 用「網址列顯示時」的穩定螢幕高度來算：iPhone 滑動時網址列伸縮，動畫大小也不會跟著變
@@ -442,7 +448,8 @@ function fitFig(){
  sv.style.maxHeight='';
  const other=fw.getBoundingClientRect().height-sv.getBoundingClientRect().height;
  // 手機版：步驟編號＋動畫圖卡要一起放進一個畫面（上方留 16px）
- const nv=innerWidth<=760?$('.nav').getBoundingClientRect().height+14+16:0;
+ const sh=$('#stephead').getBoundingClientRect().height+20;
+ const nv=sh+$('.nav').getBoundingClientRect().height+14+12;
  sv.style.maxHeight=Math.max(240,viewH()-other-nv-12)+'px';
  placeCtl();
 }
@@ -535,7 +542,7 @@ allDots.forEach(d=>d.innerHTML=S.map((s,i)=>`<button aria-label="第 ${i+1} 步�
 function show(i){
  cur=Math.max(0,Math.min(S.length-1,i));const s=S[cur];run++;
  $('#stage').classList.toggle('nofig',!!s.nofig);
- $('#text').innerHTML=`<span class="kicker">${s.k}</span><h2>${s.t}</h2>${s.body}`;
+ $('#stephead').innerHTML=`<span class="kicker">${s.k}</span><h2>${s.t}</h2>`;$('#text').innerHTML=s.body;
  if(s.quiz)$('#text').appendChild(quiz());
  wrapTerms($('#text'));noOrphans($('#text'));if(typeof fillShareLinks==='function')fillShareLinks();$('#gtip').classList.remove('on');
 
@@ -571,7 +578,7 @@ $('#text').addEventListener('click',async e=>{const sb=e.target.closest('#share'
  catch(err){const u=$('#copyurl');u.hidden=false;u.value=SHARE;u.focus();u.select()}});
 $('#text').addEventListener('click',e=>{if(e.target.id==='restart'){show(0);scrollTop()}});
 allDots.forEach(D=>D.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show([...D.children].indexOf(b));scrollTop()}}));
-function scrollTop(){const n=$('.nav');if(n.getBoundingClientRect().top<15)n.scrollIntoView({behavior:reduce?'auto':'smooth'})}
+function scrollTop(){const n=$('#stephead');if(n.getBoundingClientRect().top<11)n.scrollIntoView({behavior:reduce?'auto':'smooth'})}
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 
 show(0);
