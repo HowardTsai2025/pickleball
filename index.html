@@ -508,7 +508,7 @@ function quiz(){
 
 
 
-function lastLineChars(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);const r=document.createRange();let top=-1,n=0;for(let x=ns.length-1;x>=0;x--){const t=ns[x];for(let i=t.data.length-1;i>=0;i--){r.setStart(t,i);r.setEnd(t,i+1);const q=r.getBoundingClientRect();if(!q.height)continue;if(top<0)top=Math.round(q.top);if(Math.abs(Math.round(q.top)-top)>2)return n;n++}}return n}
+function lastLineChars(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);const r=document.createRange();let top=-1,n=0;for(let x=ns.length-1;x>=0;x--){const t=ns[x];for(let i=t.data.length-1;i>=0;i--){r.setStart(t,i);r.setEnd(t,i+1);if(/\s|\u2060/.test(t.data[i]))continue;const q=r.getBoundingClientRect();if(!q.height)continue;if(top<0)top=Math.round(q.top);if(Math.abs(Math.round(q.top)-top)>2)return n;n++}}return n}
 function lineCount(el){const t=el.firstChild;if(!t||t.nodeType!==3)return 1;const r=document.createRange();r.selectNodeContents(el);const tops=new Set([...r.getClientRects()].filter(q=>q.width).map(q=>Math.round(q.top)));return tops.size||1}
 function capHTML(t){return t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/[平安喜樂]/g,c=>`<span class="nm ${COL[c]==='#ff7a3d'?'ta':'tb'}">${c}</span>`)}
 function setCap(t){const el=$('#cap');el.dataset.raw=t;el.innerHTML=capHTML(t);fitCap()}
@@ -525,9 +525,13 @@ function noOrphans(root){
  root.querySelectorAll('td,th,li,p,.tip,.why,label').forEach(el=>{
   if(!el.offsetParent||lineCount(el)<2||lastLineChars(el)>2)return;
   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t=null;while(w.nextNode()){if(w.currentNode.data.trim())t=w.currentNode}
-  if(!t)return;const d=t.data.replace(/\s+$/,''),tail=t.data.slice(d.length);if(d.slice(-3).includes('\u2060')||t.data.startsWith('\u2060'))return;
-  if(d.length<3){const pv=t.previousSibling;if(!pv)return;t.data='\u2060'+t.data;if(pv.nodeType===1){pv.style.whiteSpace='nowrap';const pp=pv.previousSibling;if(pp&&pp.nodeType===3)pp.data=pp.data+'\u2060'}return}
-  t.data=d.slice(0,-3)+'\u2060'+d.slice(-3).split('').join('\u2060')+tail;
+  if(!t)return;const d=t.data.replace(/\s+$/,''),tail=t.data.slice(d.length);if(d.slice(-6).includes('\u2060')||t.data.startsWith('\u2060'))return;
+  if(d.length<3){const pv=t.previousSibling;if(!pv||t.parentNode.dataset.nb)return;if(pv.nodeType!==1){t.data='\u2060'+t.data;return}
+   const sp=document.createElement('span');sp.dataset.nb=1;sp.style.whiteSpace='nowrap';const pp=pv.previousSibling;pv.parentNode.insertBefore(sp,pv);
+   if(pp&&pp.nodeType===3){const e=pp.data.replace(/\s+$/,'');pp.data=e.slice(0,-2);sp.appendChild(document.createTextNode(e.slice(-2)))}
+   sp.appendChild(pv);sp.appendChild(t);return}
+  let k=d.length,c=0;while(k>0&&c<3){k--;if(!/\s/.test(d[k]))c++}
+  t.data=d.slice(0,k)+d.slice(k).replace(/ /g,'\u00a0').split('').join('\u2060')+tail;
  });
 }
 function wrapTerms(root){
