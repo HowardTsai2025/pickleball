@@ -28,6 +28,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&text=%E5%8C%B9%E5%85%8B%E4%B8%80%E4%B8%8B&display=swap">
 <style>
 #stephead{scroll-margin-top:12px}
 html,body{touch-action:pan-x pan-y}button,a,input{touch-action:manipulation}
@@ -47,7 +48,7 @@ LAYOUT: 寬螢幕左球場右說明；手機上由上到下：標題、球場、
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 header{display:flex;align-items:center;gap:10px;padding:clamp(14px,2.4vw,24px) max(5vw,16px) 4px}
 header .logo{width:clamp(34px,4vw,44px);height:auto;aspect-ratio:1;border-radius:22%;display:block;box-shadow:0 1px 3px #18264422}
-header h1{margin:0;font-size:clamp(20px,2.4vw,26px);line-height:1.2;font-weight:600;letter-spacing:.08em;color:var(--ink)}
+header h1{margin:0;font-family:'Zen Maru Gothic','Noto Sans TC',sans-serif;font-size:clamp(20px,2.4vw,26px);line-height:1.2;font-weight:700;letter-spacing:.08em;color:var(--ink)}
 header .theme{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
 header .theme svg{width:20px;height:20px}
 header .theme .sun{display:none}
@@ -536,8 +537,8 @@ const GL={'截擊':'球還沒落地，就直接在空中把球打回去。','換
 // ── 中文斷行規則（全站統一）──────────────────────────────
 // 1. 每一行都要盡量排滿，不可以提早斷行、右邊留一大塊空白。
 // 2. 最後一行不可以只剩 1～2 個字（標點符號不算字）。
-// 做法：只把「最後 3 個字」黏在一起（在字和字之間放「不可斷行」的隱形符號），
-//       絕不把一整段粗體或一整個詞組鎖成不能斷行。改完會自己檢查，若反而讓前一行
+// 做法：優先「自然分段」——在最後一個逗號、頓號、冒號、分號後面換行，讓最後一小句完整移到下一行；
+//       附近沒有逗號時，才只把最後 3 個字黏在一起移下去。絕不把一整段粗體或一整個詞組鎖成不能斷行。改完會自己檢查，若反而讓前一行
 //       提早斷行，就自動還原。字型載入完成、螢幕寬度改變時都會重新檢查。
 const WJ='⁠',PUNC=/[\s⁠\p{P}\p{S}]/u;
 function txtNodes(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode())a.push(w.currentNode);return a}
@@ -549,7 +550,7 @@ function measureLines(el){
   {const c=t.parentElement.closest('button,svg');if(c&&c!==el&&el.contains(c))continue}
   const d=t.data;for(let i=0;i<d.length;i++){const ch=d[i];if(ch===WJ||/\s/.test(ch))continue;r.setStart(t,i);r.setEnd(t,i+1);const q=r.getBoundingClientRect();if(!q.height)continue;
   let ln=L.find(x=>Math.abs(x.mid-(q.top+q.height/2))<q.height*0.45);if(!ln){ln={mid:q.top+q.height/2,right:0,n:0,fs:q.height,br};L.push(ln)}br=false;
-  ln.right=Math.max(ln.right,q.right);if(!PUNC.test(ch))ln.n++}}
+  if(q.right>=ln.right){ln.right=q.right;ln.last=ch}if(!PUNC.test(ch))ln.n++}}
  return L.sort((a,b)=>a.mid-b.mid);
 }
 function contentRight(el){const cs=getComputedStyle(el),b=el.getBoundingClientRect();return b.right-parseFloat(cs.paddingRight)-parseFloat(cs.borderRightWidth)}
@@ -567,9 +568,21 @@ function glueTail(el,n){
  pos.reverse();for(let k=pos.length-1;k>=1;k--){const[t,i]=pos[k];const ch=t.data[i]===' '?'\u00a0':t.data[i];t.data=t.data.slice(0,i)+WJ+ch+t.data.slice(i+1)}
  return true;
 }
+// 自然分段：在最後一個逗號／頓號／冒號／分號後面斷行，把最後一小句整句移到下一行
+function gluePhrase(el){
+ const map=[];for(const t of txtNodes(el)){const c=t.parentElement.closest('button,input,svg');if(c&&c!==el&&el.contains(c))continue;for(let i=0;i<t.data.length;i++)if(t.data[i]!==WJ)map.push([t,i])}
+ let cut=-1,c=0;for(let k=map.length-1;k>=0;k--){const ch=map[k][0].data[map[k][1]];if(/[，、：；]/.test(ch)&&c>=3){cut=k+1;break}if(!PUNC.test(ch))c++;if(c>10)break}
+ if(cut<0)return false;
+ for(let k=map.length-1;k>cut;k--){const[t,i]=map[k];t.data=t.data.slice(0,i)+WJ+(t.data[i]===' '?' ':t.data[i])+t.data.slice(i+1)}
+ return true;
+}
 function fixOrphan(el){
  if(!el||!el.offsetParent)return;clearGlue(el);el.style.textWrap='pretty';
  let L=measureLines(el);const last=L[L.length-1];if(L.length<2||last.n>2||last.br)return;
+ // 1. 先試「自然分段」：在逗號處斷行（最後一小句 3～10 個字）
+ if(gluePhrase(el)){L=measureLines(el);const R=contentRight(el);
+  if(L[L.length-1].n>2&&!L.slice(0,-1).some((l,k)=>!L[k+1].br&&R-l.right>l.fs*(/[，、：；]/.test(l.last)?12:8)))return;clearGlue(el)}
+ // 2. 附近沒有逗號：只把最後 3～4 個字一起移下去
  for(const n of [3,4]){if(!glueTail(el,n))break;L=measureLines(el);
   if(!hasEarlyBreak(el,L)&&L[L.length-1].n>2)return;clearGlue(el)}
 }
