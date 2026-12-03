@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>匹克一下</title>
 <link rel="artifact-thumbnail" href="og.png">
-<meta property="og:title" content="匹克一下">
-<meta property="og:description" content="想揪朋友打匹克球？先傳這個給他，看完就能一起上場！">
-<meta name="description" content="想揪朋友打匹克球？先傳這個給他，看完就能一起上場！">
+<meta property="og:title" content="匹克一下｜匹克球新手村">
+<meta property="og:description" content="想揪朋友打匹克球？&#10;傳給他，看完就能一起上場！">
+<meta name="description" content="想揪朋友打匹克球？傳給他，看完就能一起上場！">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pickleball-tw.pages.dev/">
 <meta property="og:image" content="https://pickleball-tw.pages.dev/og.png">
@@ -628,7 +628,7 @@ $('#next2').addEventListener('click',()=>{show(cur+1);scrollTop()});
 const ARTIFACT_URL='https://claude.ai/artifact/WLmAarBqjGaWvpAyJrSL4T';
 const onClaude=/claude|anthropic/i.test(location.hostname)||location.protocol==='file:'||location.protocol==='about:';
 const SHARE=onClaude?ARTIFACT_URL:location.origin+location.pathname;
-const SHARE_TITLE='匹克一下';const SHARE_TEXT='想揪朋友打匹克球？先傳這個給他，看完就能一起上場！';
+const SHARE_TITLE='匹克一下';const SHARE_TEXT='想揪朋友打匹克球？傳給他，看完就能一起上場！';
 function fillShareLinks(){const u=encodeURIComponent(SHARE);const l=$('#text .sh.line'),f=$('#text .sh.fb');if(l)l.href='https://social-plugins.line.me/lineit/share?url='+u;if(f)f.href='https://www.facebook.com/sharer/sharer.php?u='+u}
 $('#text').addEventListener('click',async e=>{const sb=e.target.closest('#share');if(sb){try{const data={title:SHARE_TITLE,text:SHARE_TEXT,url:SHARE};if(!navigator.share||(navigator.canShare&&!navigator.canShare(data)))throw 0;await navigator.share(data)}catch(err){if(err&&err.name==='AbortError')return;const o=$('#shareopts');o.hidden=!o.hidden}return}
  const c=e.target.closest('#copy');if(!c)return;
